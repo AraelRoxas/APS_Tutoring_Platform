@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Student personal data
+data/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+~$*
+
+# System files
+.DS_Store
+Thumbs.db
