@@ -9,8 +9,9 @@ from services.student_service import (
     delete_student
 )
 
+
 # ==========================================
-# Delete Student Confirmation Dialog
+# Confirm Student Deletion
 # ==========================================
 
 @st.dialog("删除学生确认")
@@ -30,10 +31,14 @@ def confirm_delete_student(student_id: str):
         return
 
     st.warning(
-        f"确定删除学生 {student['name']} 的档案？"
+        f"确定删除学生 {student['name']} "
+        f"({student.get('student_code')}) 的档案？"
     )
 
-    st.write("此操作无法通过当前页面撤销。")
+    st.write(
+        "学生将从平台列表中移除，"
+        "所有关联文件将保留在回收目录中。"
+    )
 
     confirm_col, cancel_col = st.columns(2)
 
@@ -45,33 +50,37 @@ def confirm_delete_student(student_id: str):
             width="stretch"
         ):
 
-            delete_student(
-                students,
-                student_id
-            )
+            try:
 
-            # Clear deleted student preview
-            preview = st.session_state.get(
-                "student_preview"
-            )
+                delete_student(
+                    students,
+                    student_id
+                )
 
-            if (
-                preview
-                and preview["student_id"] == student_id
-            ):
+                preview = st.session_state.get(
+                    "student_preview"
+                )
 
-                st.session_state["student_preview"] = None
+                if (
+                    preview
+                    and preview["student_id"] == student_id
+                ):
 
-            st.session_state["selected_student_id"] = None
+                    st.session_state["student_preview"] = None
 
-            st.session_state["student_action_message"] = (
-                "学生档案已删除。"
-            )
+                st.session_state["selected_student_id"] = None
 
-            # Return to student management
-            st.switch_page(
-                "views/student_management.py"
-            )
+                st.session_state["student_action_message"] = (
+                    "学生档案已移入回收目录。"
+                )
+
+                st.switch_page(
+                    "views/student_management.py"
+                )
+
+            except (ValueError, OSError) as error:
+
+                st.error(f"删除失败：{error}")
 
     with cancel_col:
 
@@ -127,11 +136,17 @@ if student is None:
 # ==========================================
 
 st.title(f"学生详情 — {student['name']}")
-
 st.caption("Student Profile")
 
-st.divider()
+message = st.session_state.pop(
+    "student_detail_message",
+    None
+)
 
+if message:
+    st.success(message)
+
+st.divider()
 
 # ==========================================
 # Student Data
@@ -149,6 +164,7 @@ status = student.get(
 )
 
 status_labels = {
+    "analysing": "待分析",
     "in_progress": "辅导中",
     "completed": "已完成"
 }
@@ -246,20 +262,39 @@ with st.container(border=True):
             key="start_tutoring_container"
         ):
 
-            if st.button(
-                "开始辅导",
-                key="start_tutoring",
-                icon=":material/school:",
-                type="primary"
-            ):
+            if status == "analysing":
 
-                st.session_state["selected_student_id"] = (
-                    student["student_id"]
-                )
+                if st.button(
+                    "成绩单分析",
+                    key="start_analysis",
+                    icon=":material/analytics:",
+                    type="primary"
+                ):
 
-                st.switch_page(
-                    "views/tutoring_workspace.py"
-                )
+                    st.session_state["selected_student_id"] = (
+                        student["student_id"]
+                    )
+
+                    st.switch_page(
+                        "views/transcript_analysis.py"
+                    )
+
+            else:
+
+                if st.button(
+                    "开始辅导",
+                    key="start_tutoring",
+                    icon=":material/school:",
+                    type="primary"
+                ):
+
+                    st.session_state["selected_student_id"] = (
+                        student["student_id"]
+                    )
+
+                    st.switch_page(
+                        "views/tutoring_workspace.py"
+                    )
 
     st.divider()
 
@@ -319,18 +354,34 @@ with st.expander(
                 value=student["major"]
             )
 
-        status_options = [
-            "in_progress",
-            "completed"
-        ]
+        # Control available student status options
+        if status == "analysing":
+
+            status_options = ["analysing"]
+
+        else:
+
+            status_options = [
+                "in_progress",
+                "completed"
+            ]
 
         edited_status = st.radio(
             "辅导状态",
             options=status_options,
             index=status_options.index(status),
             format_func=lambda value: status_labels[value],
-            horizontal=True
+            horizontal=True,
+            disabled=(status == "analysing"),
+            key=f"edit_student_status_{student_id}"
         )
+
+        if status == "analysing":
+
+            st.caption(
+                "完成成绩单分析并人工确认后，"
+                "系统将自动进入辅导中状态。"
+            )
 
         save_submitted = st.form_submit_button(
             "保存修改"
@@ -349,14 +400,14 @@ with st.expander(
             )
 
             st.session_state["student_detail_message"] = (
-                "学生信息修改成功。"
+                "学生信息修改成功，档案已同步。"
             )
 
             st.rerun()
 
-        except ValueError as error:
+        except (ValueError, OSError) as error:
 
-            st.error(str(error))
+            st.error(f"保存失败：{error}")
 
     st.divider()
 
@@ -373,19 +424,14 @@ with st.expander(
 # Student Profile Tabs
 # ==========================================
 
-st.subheader("学生档案")
-
-records_tab, transcript_tab, feedback_tab, report_tab = (
-    st.tabs(
-        [
-            "辅导记录",
-            "成绩单",
-            "辅导反馈",
-            "总结报告"
-        ]
-    )
+records_tab, transcript_tab, feedback_tab, report_tab = st.tabs(
+    [
+        "辅导记录",
+        "成绩单",
+        "辅导反馈",
+        "总结报告"
+    ]
 )
-
 
 # ==========================================
 # Tutoring Records
@@ -436,8 +482,7 @@ with transcript_tab:
 
         if st.button(
             "进入成绩单分析",
-            icon=":material/analytics:",
-            disabled=not bool(transcript)
+            icon=":material/analytics:"
         ):
 
             st.switch_page(

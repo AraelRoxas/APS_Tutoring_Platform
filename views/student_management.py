@@ -117,15 +117,25 @@ with st.expander("新增学生", expanded=False):
                 source=source
             )
 
-            st.session_state["student_preview"] = student
-
-            st.success(
-                f"学生 {student['name']} 创建成功。"
+            # Store selected student
+            st.session_state["selected_student_id"] = (
+                student["student_id"]
             )
 
-        except ValueError as error:
+            st.session_state["student_preview"] = student
 
-            st.error(str(error))
+            # Store success message
+            st.session_state["student_detail_message"] = (
+                f"学生 {student['name']} "
+                f"({student['student_code']}) 创建成功。"
+            )
+
+            # Navigate to student detail page
+            st.switch_page("views/student_detail.py")
+
+        except (ValueError, OSError) as error:
+
+            st.error(f"创建学生失败：{error}")
 
 
 
@@ -144,6 +154,10 @@ st.write(f"当前学生总数：{len(students)}")
 # Student Status Statistics
 # ==========================================
 
+analysing_count = len(
+    filter_students(students, "analysing")
+)
+
 in_progress_count = len(
     filter_students(students, "in_progress")
 )
@@ -153,6 +167,7 @@ completed_count = len(
 )
 
 status_labels = {
+    "analysing": f"待分析 ({analysing_count})",
     "in_progress": f"辅导中 ({in_progress_count})",
     "completed": f"已完成 ({completed_count})"
 }
@@ -170,14 +185,18 @@ nav_col, search_col = st.columns(
 with nav_col:
 
     selected_status = st.segmented_control(
-        label="辅导状态",
-        options=["in_progress", "completed"],
-        format_func=lambda status: status_labels[status],
-        default="in_progress",
-        selection_mode="single",
-        label_visibility="collapsed",
-        key="student_status_filter"
-    )
+    label="辅导状态",
+    options=[
+        "analysing",
+        "in_progress",
+        "completed"
+    ],
+    format_func=lambda status: status_labels[status],
+    default="in_progress",
+    selection_mode="single",
+    label_visibility="collapsed",
+    key="student_status_filter"
+)
 
 with search_col:
 

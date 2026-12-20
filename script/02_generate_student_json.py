@@ -18,7 +18,7 @@ STUDENTS_DIR = Path(
 
 DRY_RUN = False
 
-OVERWRITE = False
+OVERWRITE = True
 
 STUDENT_PATTERN = re.compile(
     r"^(.+)_(HQ|BR)([0-9]{6,})$"

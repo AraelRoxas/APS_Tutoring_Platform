@@ -29,7 +29,7 @@ def create_student(
         "name": name,
         "major": major,
         "source": source,
-        "status": "in_progress",
+        "status": "analysing",
         "completed_stage": None,
         "tutoring_records": [],
         "documents": {
