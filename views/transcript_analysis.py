@@ -186,6 +186,34 @@ if editor_version_key not in st.session_state:
 
     st.session_state[editor_version_key] = 0
 
+# ==========================================
+# Initialize Transcript Draft
+# ==========================================
+
+draft_key = f"transcript_draft_{student_id}"
+
+INPUT_COLUMNS = [
+    "Course No.",
+    "Course Name",
+    "Grade"
+]
+
+if draft_key not in st.session_state:
+
+    st.session_state[draft_key] = df[
+        INPUT_COLUMNS
+    ].copy()
+
+    # Initialize one empty row for new students
+    if st.session_state[draft_key].empty:
+
+        st.session_state[draft_key] = pd.DataFrame(
+            [{
+                "Course No.": None,
+                "Course Name": "",
+                "Grade": ""
+            }]
+        )
 
 # ==========================================
 # Transcript Display Mode
@@ -204,39 +232,33 @@ display_mode = st.segmented_control(
 ) or "Transcript Input"
 
 
+
 # ==========================================
 # Transcript Input Mode
 # ==========================================
 
 if display_mode == "Transcript Input":
 
-    # Select input columns
-    input_df = df[
-        [
-            "Course No.",
-            "Course Name",
-            "Grade"
-        ]
-    ].copy()
+    # Load current draft
+    input_df = st.session_state[draft_key].copy()
 
-    # Add empty rows for manual input
-    empty_rows = pd.DataFrame(
-        [
-            {
-                "Course No.": None,
-                "Course Name": "",
-                "Grade": ""
-            }
-            for _ in range(10)
-        ]
+    # Normalize grid data types
+    input_df["Course No."] = (
+        input_df["Course No."].astype(object)
     )
 
-    input_df = pd.concat(
-        [input_df, empty_rows],
-        ignore_index=True
-    )
+    for column in ["Course Name", "Grade"]:
 
-    # Configure grid
+        input_df[column] = (
+            input_df[column]
+            .fillna("")
+            .astype(str)
+        )
+
+    # ======================================
+    # Grid Configuration
+    # ======================================
+
     gb = GridOptionsBuilder.from_dataframe(
         input_df
     )
@@ -248,14 +270,12 @@ if display_mode == "Transcript Input":
         resizable=True
     )
 
-    # Hide internal course number
     gb.configure_column(
         "Course No.",
         editable=False,
         hide=True
     )
 
-    # Configure course name
     gb.configure_column(
         "Course Name",
         editable=True,
@@ -264,7 +284,6 @@ if display_mode == "Transcript Input":
         cellDataType="text"
     )
 
-    # Configure grade
     gb.configure_column(
         "Grade",
         editable=True,
@@ -273,7 +292,7 @@ if display_mode == "Transcript Input":
         cellDataType="text"
     )
 
-    # Configure editing behavior
+    # Enable multiple row selection
     gb.configure_grid_options(
         singleClickEdit=True,
         stopEditingWhenCellsLoseFocus=True,
@@ -282,7 +301,10 @@ if display_mode == "Transcript Input":
         suppressMovableColumns=True
     )
 
-    # Create editable grid
+    # ======================================
+    # Create Editable Grid
+    # ======================================
+
     grid_response = AgGrid(
         input_df,
         gridOptions=gb.build(),
@@ -296,24 +318,62 @@ if display_mode == "Transcript Input":
         )
     )
 
+    # Get edited course data
     edited_df = pd.DataFrame(
         grid_response["data"]
+    ).reindex(
+        columns=INPUT_COLUMNS
     )
 
-    # Count non-empty course names
-    current_rows = (
-        edited_df["Course Name"]
-        .fillna("")
-        .astype(str)
-        .str.strip()
-        .ne("")
-        .sum()
+    # Save current draft
+    st.session_state[draft_key] = (
+        edited_df.copy()
     )
 
-    st.caption(
-        f"Current courses: {current_rows}"
+    # ======================================
+    # Grid Actions
+    # ======================================
+
+    count_col, add_col, space_col = st.columns(
+        [1.2, 1.5, 6]
     )
 
+    with count_col:
+
+        rows_to_add = st.selectbox(
+            "Rows to Add",
+            options=[1, 5, 10, 20],
+            label_visibility="collapsed",
+            key=f"rows_to_add_{student_id}"
+        )
+
+    with add_col:
+
+        if st.button(
+            "Add Rows",
+            icon=":material/add:",
+            width="stretch"
+        ):
+
+            new_rows = pd.DataFrame(
+                [
+                    {
+                        "Course No.": None,
+                        "Course Name": "",
+                        "Grade": ""
+                    }
+                    for _ in range(rows_to_add)
+                ]
+            )
+
+            st.session_state[draft_key] = pd.concat(
+                [edited_df, new_rows],
+                ignore_index=True
+            )
+
+            st.session_state[editor_version_key] += 1
+
+            st.rerun()
 
 # ==========================================
 # Transcript Analysis Mode
@@ -360,7 +420,10 @@ with reset_col:
         disabled=(display_mode != "Transcript Input")
     ):
 
-        # Reset editor to the saved transcript
+        # Remove unsaved transcript draft
+        st.session_state.pop(draft_key, None)
+
+        # Refresh grid
         st.session_state[editor_version_key] += 1
 
         st.rerun()
@@ -401,6 +464,9 @@ with save_col:
                 student=student,
                 transcript=updated_transcript
             )
+
+            # Clear draft after successful save
+            st.session_state.pop(draft_key, None)
 
             # Reset editor after successful save
             st.session_state[editor_version_key] += 1
