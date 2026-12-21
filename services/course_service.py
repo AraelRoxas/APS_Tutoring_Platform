@@ -1,14 +1,10 @@
-
+import json
 from copy import deepcopy
 
 from models.course import (
     COURSE_STATUSES,
-    normalize_course_name
-)
-
-from repositories.course_repository import (
-    create_course_record,
-    save_course
+    normalize_course_name,
+    validate_course
 )
 
 from repositories.course_repository import (
@@ -16,6 +12,53 @@ from repositories.course_repository import (
     save_course,
     delete_course_record
 )
+
+# ==========================================
+# Merge Generated Course Data
+# ==========================================
+
+def merge_generated_course(
+    course: dict,
+    raw_json: str
+) -> dict:
+
+    generated_data = json.loads(raw_json)
+
+    if not isinstance(generated_data, dict):
+        raise ValueError("Invalid course JSON.")
+
+    # Check course name
+    if generated_data.get("course_name") != course["course_name"]:
+        raise ValueError("Course name does not match.")
+
+    # Preserve original course data
+    candidate = deepcopy(course)
+
+    generated_fields = [
+        "course_name_en",
+        "course_category",
+        "course_tags",
+        "major_categories",
+        "knowledge_domains",
+        "course_introduction",
+        "mind_map"
+    ]
+
+    # Update generated fields
+    for field in generated_fields:
+
+        if field not in generated_data:
+            raise ValueError(f"Missing field: {field}")
+
+        candidate[field] = generated_data[field]
+
+    # Update course status
+    candidate["data_status"] = "generated"
+
+    # Validate merged course
+    validate_course(candidate)
+
+    return candidate
 
 # ==========================================
 # Get Course by ID
@@ -127,6 +170,7 @@ def update_course(
         "verified_aliases",
         "course_category",
         "course_tags",
+        "major_categories",
         "knowledge_domains",
         "course_introduction",
         "mind_map"

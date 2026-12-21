@@ -1,6 +1,9 @@
 
 import re
 import unicodedata
+from services.course_normalization_service import (
+    generate_matching_key
+)
 
 
 # ==========================================
@@ -37,21 +40,22 @@ COURSE_CATEGORIES = {
 # Normalize Course Name
 # ==========================================
 
-def normalize_course_name(value):
+def normalize_course_name(value) -> str:
+
+    """
+    Generate a normalized matching key.
+
+    Preserve compatibility with existing
+    course repository and service modules.
+    """
 
     if value is None:
+
         return ""
 
-    text = unicodedata.normalize(
-        "NFKC",
+    return generate_matching_key(
         str(value)
     )
-
-    return re.sub(
-        r"\s+",
-        "",
-        text
-    ).casefold()
 
 
 # ==========================================
@@ -84,7 +88,7 @@ def create_course(course_name: str) -> dict:
         },
 
         "course_tags": [],
-
+        "major_categories": {},
         "knowledge_domains": [],
 
         "course_introduction": None,
@@ -241,3 +245,34 @@ def validate_course(course: dict) -> None:
         raise ValueError(
             "Invalid legacy reference."
         )
+
+    # Validate optional major-specific categories.
+    major_categories = course.get("major_categories", {})
+
+    if not isinstance(major_categories, dict):
+        raise ValueError("Invalid major categories.")
+
+    for major, category in major_categories.items():
+
+        if not isinstance(major, str) or not major.strip():
+            raise ValueError("Invalid major name.")
+
+        if not isinstance(category, dict):
+            raise ValueError("Invalid major category.")
+
+        primary = category.get("primary")
+        secondary = category.get("secondary")
+
+        if primary not in COURSE_CATEGORIES:
+            raise ValueError("Invalid primary category.")
+
+        allowed_secondary = COURSE_CATEGORIES[primary]
+
+        if allowed_secondary:
+
+            if secondary not in allowed_secondary:
+                raise ValueError("Invalid secondary category.")
+
+        elif secondary is not None:
+
+            raise ValueError("Secondary category must be null.")

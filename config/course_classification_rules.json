@@ -1,0 +1,134 @@
+
+{
+    "schema_version": "1.0",
+    "rules": [
+        {
+            "rule_id": "R001",
+            "rule_name": "Graduation Project",
+            "priority": 10,
+            "enabled": true,
+            "match_type": "exact",
+            "keywords": [
+                "毕业设计",
+                "毕业论文",
+                "毕业设计及论文",
+                "毕业设计与论文",
+                "毕业设计(论文)",
+                "毕业论文(设计)",
+                "毕业论文答辩",
+                "毕业设计答辩"
+            ],
+            "exclude_keywords": [],
+            "category": {
+                "primary": "Graduation Project",
+                "secondary": null
+            }
+        },
+        {
+            "rule_id": "R002",
+            "rule_name": "Course Design",
+            "priority": 20,
+            "enabled": true,
+            "match_type": "suffix",
+            "keywords": [
+                "课程设计",
+                "课程设计实践",
+                "课程设计实训"
+            ],
+            "exclude_keywords": [],
+            "category": {
+                "primary": "Practical Course",
+                "secondary": "Course Design"
+            }
+        },
+        {
+            "rule_id": "R003",
+            "rule_name": "Internship and Practice",
+            "priority": 30,
+            "enabled": true,
+            "match_type": "suffix",
+            "keywords": [
+                "实习",
+                "实训",
+                "社会实践",
+                "工程实践",
+                "生产实践",
+                "专业实践",
+                "综合实践",
+                "军事训练",
+                "军训"
+            ],
+            "exclude_keywords": [],
+            "category": {
+                "primary": "Practical Course",
+                "secondary": "Internship and Practice"
+            }
+        },
+        {
+            "rule_id": "R004",
+            "rule_name": "Laboratory Course",
+            "priority": 40,
+            "enabled": true,
+            "match_type": "suffix",
+            "keywords": [
+                "实验",
+                "综合实验",
+                "专业实验",
+                "课程实验"
+            ],
+            "exclude_keywords": [
+                "实验设计",
+                "实验方法",
+                "实验技术",
+                "实验原理"
+            ],
+            "category": {
+                "primary": "Practical Course",
+                "secondary": "Laboratory Course"
+            }
+        },
+        {
+            "rule_id": "R005",
+            "rule_name": "General Elective",
+            "priority": 50,
+            "enabled": true,
+            "match_type": "exact",
+            "keywords": [
+                "公共选修课",
+                "通识选修课",
+                "全校公共选修课",
+                "文化素质选修课"
+            ],
+            "exclude_keywords": [],
+            "category": {
+                "primary": "General Elective",
+                "secondary": null
+            }
+        },
+        {
+            "rule_id": "R006",
+            "rule_name": "Major-related Auxiliary Course",
+            "priority": 60,
+            "enabled": false,
+            "match_type": "exact",
+            "keywords": [
+                "专业英语",
+                "科技英语",
+                "专业文献阅读",
+                "科技论文写作",
+                "专业导论",
+                "专业导航"
+            ],
+            "exclude_keywords": [],
+            "category": {
+                "primary": "Major-related Course",
+                "secondary": null
+            }
+        }
+    ],
+    "fallback": {
+        "primary": null,
+        "secondary": null,
+        "status": "pending"
+    }
+}

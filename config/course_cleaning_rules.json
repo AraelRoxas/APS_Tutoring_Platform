@@ -1,0 +1,48 @@
+{
+    "schema_version": "1.0",
+
+    "sequence": {
+        "max_value": 20,
+
+        "chinese_numbers": {
+            "一": 1,
+            "二": 2,
+            "三": 3,
+            "四": 4,
+            "五": 5,
+            "六": 6,
+            "七": 7,
+            "八": 8,
+            "九": 9,
+            "十": 10
+        },
+
+        "roman_numbers": {
+            "I": 1,
+            "II": 2,
+            "III": 3,
+            "IV": 4,
+            "V": 5,
+            "VI": 6,
+            "VII": 7,
+            "VIII": 8,
+            "IX": 9,
+            "X": 10
+        }
+    },
+
+    "protected_keywords": [
+        "Python",
+        "Java",
+        "HTML",
+        "CSS",
+        "HTTP",
+        "IPv4",
+        "IPv6",
+        "OpenGL",
+        "DirectX",
+        "Windows",
+        "Android",
+        "MATLAB"
+    ]
+}

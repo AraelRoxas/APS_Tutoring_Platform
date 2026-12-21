@@ -143,6 +143,9 @@ def load_course(course_id: str) -> dict:
 
         course = json.load(file)
 
+    # Backward compatibility for legacy course records
+    course.setdefault("major_categories", {})
+
     validate_course(course)
 
     if course["course_id"] != course_id:
