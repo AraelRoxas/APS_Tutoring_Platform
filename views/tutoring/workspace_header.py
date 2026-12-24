@@ -30,57 +30,6 @@ LANGUAGE_LABELS = {
 }
 
 # ==========================================
-# Format Elapsed Time
-# ==========================================
-
-def format_elapsed_time(
-    elapsed_seconds: int
-) -> str:
-
-    hours, remainder = divmod(
-        elapsed_seconds,
-        3600,
-    )
-
-    minutes, seconds = divmod(
-        remainder,
-        60,
-    )
-
-    return (
-        f"{hours:02d}:"
-        f"{minutes:02d}:"
-        f"{seconds:02d}"
-    )
-
-
-# ==========================================
-# Render Session Timer
-# ==========================================
-
-@st.fragment(run_every="1s")
-def render_session_timer(
-    started_at: str,
-    ended_at: str | None = None,
-) -> None:
-
-    elapsed_seconds = calculate_elapsed_seconds(
-        started_at=started_at,
-        ended_at=ended_at,
-    )
-
-    st.metric(
-
-        label="本次辅导时长",
-
-        value=format_elapsed_time(
-            elapsed_seconds
-        ),
-
-    )
-
-
-# ==========================================
 # Render Session Title
 # ==========================================
 

@@ -1,26 +1,32 @@
+from repositories.course_repository import (
+    COURSE_LOCK,
+    load_all_courses,
+    save_course,
+)
+
 from services.course_cleaning_service import (
     clean_course_name,
     load_cleaning_rules,
-    is_protected_course
+    is_protected_course,
 )
 
 from services.course_suffix_service import (
-    clean_course_suffix
+    clean_course_suffix,
+    is_theoretical_course,
 )
 
 from services.course_normalization_service import (
     normalize_course_name,
-    generate_matching_key
+    generate_matching_key,
 )
 
 from services.course_alias_service import (
     build_alias_index,
-    search_course_by_alias
+    search_course_by_alias,
 )
 
-from services.course_alias_service import (
-    build_alias_index,
-    search_course_by_alias
+from services.special_course_service import (
+    get_excluded_course_ids,
 )
 
 # ==========================================
@@ -424,8 +430,6 @@ def learn_course_alias(
                 saved_course["aliases"]
             ),
 
-            "data_status":
-                saved_course["data_status"]
         })
 
         return result
