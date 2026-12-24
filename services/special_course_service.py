@@ -41,7 +41,7 @@ PRACTICAL_COURSE_RULES = {
     },
 
     "internship_and_practice": {
-        "suffixes": ["实习", "实践"],
+        "suffixes": ["实习", "实践", "实训"],
         "course_category": {
             "primary": "Practical Course",
             "secondary": "Internship and Practice"

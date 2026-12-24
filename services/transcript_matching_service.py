@@ -21,7 +21,8 @@ from services.course_cleaning_service import (
 from services.special_course_service import (
     get_excluded_course_ids,
     load_special_courses,
-    resolve_practical_course_match
+    resolve_practical_course_match,
+    is_general_elective_course
 )
 
 from services.course_matching_rule_service import (
@@ -304,12 +305,37 @@ def apply_course_match(
             create_empty_classification()
         )
 
+    # Automatically classify general electives
+
     if (
+        match_result["status"] == "matched"
+        and is_general_elective_course(new_course_id)
+    ):
+
+        updated_course["classification"] = {
+            "course_category": {
+                "primary": "General Elective",
+                "secondary": None
+            },
+            "classification_method": (
+                "manual"
+                if match_result["method"] == "manual"
+                else "rule"
+            ),
+            "status": "classified"
+        }
+
+    # Automatically classify practical courses
+
+    elif (
         match_result["status"] == "matched"
         and match_result["method"] == "practical_rule"
     ):
+
         updated_course["classification"] = {
-            "course_category": deepcopy(match_result["course_category"]),
+            "course_category": deepcopy(
+                match_result["course_category"]
+            ),
             "classification_method": "rule",
             "status": "classified"
         }

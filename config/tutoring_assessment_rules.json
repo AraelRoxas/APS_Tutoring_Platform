@@ -1,7 +1,6 @@
-
 {
     "schema_version": "1.0",
-    "rules_version": "1.0",
+    "rules_version": "1.0.1",
     "name": "APS专业辅导标准化评分体系",
     "name_en": "APS Tutoring Assessment System",
     "visibility": "teacher_only",
@@ -13,7 +12,13 @@
             "company_label": "专业基本概念、基本知识、词汇的掌握程度",
             "description": "根据本次辅导中实际抽查的知识点，评价学生对专业知识的理解、掌握及运用程度，不受回答语言影响。",
             "assessment_method": "automatic_with_manual_override",
-            "allowed_scores": [1, 2, 3, 4, 5],
+            "allowed_scores": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "weight": 30,
             "criteria": [
                 {
@@ -50,7 +55,13 @@
             "company_label": "语言表达程度",
             "description": "根据学生目标考试语言的实际表现，评价语言流畅性、准确性、专业词汇运用及交流能力，不直接评价专业知识正确性。",
             "assessment_method": "manual",
-            "allowed_scores": [1, 2, 3, 4, 5],
+            "allowed_scores": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "weight": 25,
             "criteria": [
                 {
@@ -87,7 +98,13 @@
             "company_label": "知识点的正确阐述程度",
             "description": "评价学生介绍专业知识时的内容准确性、逻辑结构、表达清晰程度、完整性及辅助说明能力。",
             "assessment_method": "manual",
-            "allowed_scores": [1, 2, 3, 4, 5],
+            "allowed_scores": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "weight": 20,
             "criteria": [
                 {
@@ -124,7 +141,13 @@
             "company_label": "专业知识点的分析情况",
             "description": "通过综合提问、知识点对比及课程思维导图介绍，评价学生对知识之间的逻辑关系、适用条件及综合应用的理解能力。",
             "assessment_method": "manual",
-            "allowed_scores": [1, 2, 3, 4, 5],
+            "allowed_scores": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "weight": 15,
             "assessment_sources": [
                 "comprehensive_question",
@@ -166,7 +189,10 @@
             "company_label": "与老师的互动情况",
             "description": "评价学生在辅导过程中参与讨论、回答问题、主动提问及接受指导的情况。",
             "assessment_method": "manual",
-            "allowed_scores": [4, 5],
+            "allowed_scores": [
+                4,
+                5
+            ],
             "weight": 5,
             "criteria": [
                 {
@@ -188,7 +214,10 @@
             "company_label": "认真听讲程度",
             "description": "评价学生在辅导过程中的专注程度、学习态度及对教学内容的跟进情况。",
             "assessment_method": "manual",
-            "allowed_scores": [4, 5],
+            "allowed_scores": [
+                4,
+                5
+            ],
             "weight": 5,
             "criteria": [
                 {
@@ -226,7 +255,10 @@
     },
     "language_scoring": {
         "assessment_language": "student_target_language",
-        "supported_languages": ["en", "de"],
+        "supported_languages": [
+            "en",
+            "de"
+        ],
         "require_actual_language_performance": false,
         "allow_score_without_observation": true
     },

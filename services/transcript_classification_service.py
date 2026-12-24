@@ -18,6 +18,10 @@ from services.course_classification_service import (
     classify_courses
 )
 
+from services.special_course_service import (
+    get_general_elective_course_id
+)
+
 # ==========================================
 # Build Transcript Rule Results
 # ==========================================
@@ -70,6 +74,8 @@ def classify_transcript_courses(
 
     student_major = updated_transcript["major"]
 
+    elective_course_id = get_general_elective_course_id()
+
     course_index = {
         course["course_id"]: course
         for course in knowledge_base_courses
@@ -99,13 +105,6 @@ def classify_transcript_courses(
 
         # Preserve manual classifications
 
-        if (
-            classification["status"] == "classified"
-            and classification["classification_method"]
-            == "manual"
-        ):
-            continue
-
         # Retrieve linked knowledge base course
 
         linked_course = (
@@ -113,6 +112,53 @@ def classify_transcript_courses(
             if matching["status"] == "matched"
             else None
         )
+
+        # Automatically classify general electives
+
+        if (
+            linked_course is not None
+            and linked_course.get(
+                "course_category", {}
+            ).get("primary") == "General Elective"
+        ):
+
+            course["classification"] = {
+                "course_category": {
+                    "primary": "General Elective",
+                    "secondary": None
+                },
+                "classification_method": "rule",
+                "status": "classified"
+            }
+
+            continue
+
+        # Automatically classify assigned general electives
+
+        if (
+            course_id == elective_course_id
+            and matching["status"] == "matched"
+        ):
+
+            course["classification"] = {
+                "course_category": {
+                    "primary": "General Elective",
+                    "secondary": None
+                },
+                "classification_method": "manual",
+                "status": "classified"
+            }
+
+            continue
+
+        # Preserve manual classifications
+
+        if (
+            classification["status"] == "classified"
+            and classification["classification_method"]
+            == "manual"
+        ):
+            continue
 
         # Retrieve rule classification result
 
@@ -280,16 +326,21 @@ def get_classification_review_courses(
     include_classified: bool = False
 ) -> list:
 
+    elective_course_id = get_general_elective_course_id()
+
     return [
         deepcopy(course)
         for course in transcript["courses"]
-        if (
+        if not (
+            course.get("course_id") == elective_course_id
+            and course["matching"]["status"] == "matched"
+        )
+        and (
             include_classified
             or course["classification"]["status"]
             != "classified"
         )
     ]
-
 
 # ==========================================
 # Get Classification Summary

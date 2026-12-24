@@ -1419,6 +1419,12 @@ def get_course_preparation_overview(
 
             "course_name": course["course_name"],
 
+            "course_name_en": (
+                knowledge_base_course.get("course_name_en") or ""
+                if knowledge_base_course is not None
+                else ""
+            ),
+
             "course_category": (
                 get_transcript_course_category(
                     course

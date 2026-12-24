@@ -129,45 +129,9 @@ def render_assessment_header(
     context: dict,
 ) -> None:
 
-    st.subheader(
-        "专业知识抽查"
-    )
+    st.subheader("专业知识抽查")
 
-    st.caption(
-        "Knowledge Assessment"
-    )
-
-    with st.container(border=True):
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-
-            st.caption("学生姓名")
-
-            st.markdown(
-                f"**{student['name']}**"
-            )
-
-        with col2:
-
-            st.caption("专业")
-
-            st.markdown(
-                f"**{student.get('major') or '未记录'}**"
-            )
-
-        with col3:
-
-            st.caption("目标外语")
-
-            st.markdown(
-                "**"
-                + LANGUAGE_LABELS[
-                    context["target_language"]
-                ]
-                + "**"
-            )
+    st.caption("Knowledge Assessment")
 
 
 # ==========================================
@@ -2094,7 +2058,10 @@ def render_session_assessment_statistics(
 
     with st.container(border=True):
 
-        col1, col2, col3 = st.columns(3)
+        col1, col2, col3, col4, col5, col6 = st.columns(
+            6,
+            gap="small",
+        )
 
         col1.metric(
 
@@ -2125,8 +2092,6 @@ def render_session_assessment_statistics(
             ],
 
         )
-
-        col4, col5, col6 = st.columns(3)
 
         col4.metric(
 

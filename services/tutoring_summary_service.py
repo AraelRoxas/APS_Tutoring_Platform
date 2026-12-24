@@ -1135,6 +1135,38 @@ def update_homework_instructions(
 
         )
 
+def format_session_number(number: int) -> str:
+
+    digits = "零一二三四五六七八九"
+
+    if 1 <= number <= 9:
+        return digits[number]
+
+    if number == 10:
+        return "十"
+
+    if 11 <= number <= 19:
+        return "十" + digits[number % 10]
+
+    if 20 <= number <= 99:
+
+        tens, units = divmod(number, 10)
+
+        return (
+            digits[tens]
+            + "十"
+            + (digits[units] if units else "")
+        )
+
+    return str(number)
+
+def clean_feedback_text(content: str) -> str:
+
+    content = " ".join(content.split())
+
+    return content.strip(
+        " \t\r\n，。；、：！？,.;:!?"
+    )
 
 # ==========================================
 # Generate Company Feedback Draft
@@ -1146,157 +1178,168 @@ def generate_feedback_recommendations(
 
     validate_tutoring_session(session)
 
-    assessment_summary = (
-        get_assessment_summary(session)
-    )
+    info = session["session_info"]
 
-    statistics = assessment_summary[
-        "statistics"
-    ]
+    session_number = info["session_number"]
+
+    phase = info["phase"]
+
+    summary = session["summary"]
+
+    homework = session["homework"]
+
+    assessment_summary = get_assessment_summary(
+        session
+    )
 
     paragraphs = []
 
-    # Objective assessment statistics.
+    # ==========================================
+    # 1. 辅导开场说明
+    # ==========================================
 
-    if statistics["total_assessment_count"] > 0:
+    number_text = format_session_number(
+        session_number
+    )
 
-        paragraphs.append(
+    phase_openings = {
+        1: "介绍了APS考试的流程、重点和复习方法",
+        2: "针对学生的专业课程开展了复习指导",
+        3: "开展了中文模拟面试及专业知识考查",
+        4: "开展了外语模拟面试及专业知识表达训练",
+    }
 
-            f"本次辅导共进行课程抽查"
-            f"{statistics['course_assessment_count']}次，"
+    opening = (
+        f"第{number_text}次辅导，"
+        f"{phase_openings[phase]}。"
+    )
 
-            f"知识点抽查"
-            f"{statistics['knowledge_assessment_count']}次，"
+    # ==========================================
+    # 2. 个性化学习反馈
+    # ==========================================
 
-            f"涉及"
-            f"{statistics['total_involved_course_count']}门课程。"
+    overall = clean_feedback_text(
+        summary["overall_performance"]
+    )
 
+    strengths = clean_feedback_text(
+        summary["strengths"]
+    )
+
+    weaknesses = clean_feedback_text(
+        summary["weaknesses"]
+    )
+
+    suggestions = clean_feedback_text(
+        summary["improvement_suggestions"]
+    )
+
+    feedback_parts = []
+
+    if overall:
+        feedback_parts.append(overall)
+
+    if strengths:
+        feedback_parts.append(strengths)
+
+    if weaknesses:
+
+        if feedback_parts:
+
+            if not weaknesses.startswith(
+                ("但", "不过", "然而", "仍", "目前")
+            ):
+                weaknesses = "但" + weaknesses
+
+        feedback_parts.append(weaknesses)
+
+    feedback_text = ""
+
+    if feedback_parts:
+
+        feedback_text = (
+            "，".join(feedback_parts) + "。"
         )
 
-    else:
+    if suggestions:
+
+        feedback_text += suggestions + "。"
+
+    paragraphs.append(
+        opening + feedback_text
+    )
+
+    # ==========================================
+    # 3. 课程抽查情况
+    # ==========================================
+
+    assessed_courses = assessment_summary[
+        "latest_course_assessments"
+    ]
+
+    course_names = list(dict.fromkeys(
+        record["course_name"]
+        for record in assessed_courses
+    ))
+
+    if course_names:
 
         paragraphs.append(
-            "本次辅导未记录课程或知识点抽查。"
+            "辅导中对学生准备的课程进行了抽查："
+            + "、".join(course_names)
+            + "。"
         )
 
-    # Teacher-authored summary.
+    # ==========================================
+    # 4. 需要优化的课程
+    # ==========================================
 
-    for field in SUMMARY_FIELDS:
-
-        content = session[
-            "summary"
-        ][field].strip()
-
-        if content:
-
-            label = SUMMARY_FIELD_LABELS[
-                field
-            ]
-
-            paragraphs.append(
-                f"{label}：{content}"
-            )
-
-    # Courses requiring further preparation.
-
-    courses = assessment_summary[
+    attention_courses = assessment_summary[
         "courses_requiring_attention"
     ]
 
-    if courses:
+    attention_course_names = list(dict.fromkeys(
+        record["course_name"]
+        for record in attention_courses
+    ))
 
-        course_names = list(dict.fromkeys(
-
-            record["course_name"]
-
-            for record in courses
-
-        ))
+    if attention_course_names:
 
         paragraphs.append(
-
-            "需要进一步准备的课程："
-
-            + "、".join(course_names)
-
+            "以下课程抽查未通过，需要进行优化："
+            + "、".join(attention_course_names)
             + "。"
-
         )
 
-    # Knowledge points requiring attention.
+    # ==========================================
+    # 5. 课后作业
+    # ==========================================
 
-    knowledge = assessment_summary[
-        "knowledge_requiring_attention"
+    tasks = homework["tasks"]
+
+    task_contents = [
+        clean_feedback_text(task["content"])
+        for task in tasks
     ]
 
-    if knowledge:
+    task_contents = [
+        content
+        for content in task_contents
+        if content
+    ]
 
-        point_names = list(dict.fromkeys(
+    if task_contents:
 
-            f"{record['course_name']}"
-
-            f"（{record['knowledge_point']}）"
-
-            for record in knowledge
-
-        ))
-
-        paragraphs.append(
-
-            "需要重点复习的知识点："
-
-            + "、".join(point_names)
-
-            + "。"
-
-        )
-
-    # Homework tasks.
-
-    tasks = session["homework"]["tasks"]
-
-    if tasks:
-
-        task_lines = [
-
-            f"{index}. {task['content']}"
-
-            for index, task in enumerate(
-
-                tasks,
-
+        task_items = [
+            f"{index}.{content}"
+            for index, content in enumerate(
+                task_contents,
                 start=1,
-
             )
-
         ]
 
         paragraphs.append(
-
-            "课后复习任务：\n"
-
-            + "\n".join(task_lines)
-
-        )
-
-    precautions = session[
-        "homework"
-    ]["precautions"].strip()
-
-    if precautions:
-
-        paragraphs.append(
-            f"课后注意事项：{precautions}"
-        )
-
-    next_plan = session[
-        "homework"
-    ]["next_session_plan"].strip()
-
-    if next_plan:
-
-        paragraphs.append(
-            f"下次辅导计划：{next_plan}"
+            "作业：" + "；".join(task_items) + "。"
         )
 
     return "\n\n".join(paragraphs)
@@ -1568,14 +1611,6 @@ def get_summary_readiness(
 
         warnings.append(
             "No new homework tasks have been assigned."
-        )
-
-    if not session["homework"][
-        "next_session_plan"
-    ].strip():
-
-        warnings.append(
-            "No next session plan has been recorded."
         )
 
     return {

@@ -358,18 +358,6 @@ def build_public_transcript_view_data(
 
     return result
 
-
-# ==========================================
-# Render Transcript Header
-# ==========================================
-
-def render_transcript_header() -> None:
-
-    st.subheader("成绩单分析")
-
-    st.caption("Transcript Analysis")
-
-
 # ==========================================
 # Render Student Information
 # ==========================================
@@ -416,80 +404,6 @@ def render_transcript_student_information(
                 + "**"
             )
 
-
-# ==========================================
-# Render Transcript Overview
-# ==========================================
-
-def render_transcript_overview(
-    statistics: dict
-) -> None:
-
-    course_statistics = statistics[
-        "courses"
-    ]
-
-    category_statistics = statistics[
-        "category_statistics"
-    ]
-
-    total_courses = course_statistics[
-        "total"
-    ]
-
-    major_courses = category_statistics[
-        "Major Course"
-    ]["courses"]["total"]
-
-    prepared_courses = course_statistics[
-        "prepared_count"
-    ]
-
-    improvement_courses = course_statistics[
-        "status_counts"
-    ]["needs_improvement"]
-
-    st.markdown("#### 成绩单概览")
-
-    col1, col2, col3, col4 = st.columns(4)
-
-    with col1:
-
-        with st.container(border=True):
-
-            st.metric(
-                "课程总数",
-                total_courses,
-            )
-
-    with col2:
-
-        with st.container(border=True):
-
-            st.metric(
-                "专业课",
-                major_courses,
-            )
-
-    with col3:
-
-        with st.container(border=True):
-
-            st.metric(
-                "已准备课程",
-                prepared_courses,
-            )
-
-    with col4:
-
-        with st.container(border=True):
-
-            st.metric(
-                "待优化课程",
-                improvement_courses,
-            )
-
-
 # ==========================================
 # Render Category Statistics
 # ==========================================
@@ -511,6 +425,9 @@ def render_category_statistics(
     with st.container(border=True):
 
         for category in CATEGORY_ORDER:
+
+            if category == "Unclassified":
+                continue
 
             category_count = (
                 category_statistics[
@@ -575,6 +492,9 @@ def render_preparation_statistics(
     with st.container(border=True):
 
         for status, label in STATUS_LABELS.items():
+
+            if status == "unassessed":
+                continue
 
             count = status_counts.get(
                 status,
@@ -1192,42 +1112,6 @@ def render_course_knowledge_information(
 
             st.caption("暂无课程简介。")
 
-        st.divider()
-
-        st.markdown("#### 知识领域")
-
-        domains = knowledge_base_course.get(
-            "knowledge_domains"
-        ) or []
-
-        if domains:
-
-            st.write(
-                " · ".join(domains)
-            )
-
-        else:
-
-            st.caption("暂无知识领域信息。")
-
-        st.divider()
-
-        st.markdown("#### 相关专业")
-
-        course_tags = knowledge_base_course.get(
-            "course_tags"
-        ) or []
-
-        if course_tags:
-
-            st.write(
-                " · ".join(course_tags)
-            )
-
-        else:
-
-            st.caption("暂无相关专业信息。")
-
 
 # ==========================================
 # Build Graphviz Mind Map
@@ -1255,9 +1139,7 @@ def build_course_mind_map_dot(
 
         if english:
 
-            return (
-                f"{chinese}\n{english}"
-            )
+            return f"{chinese} | {english}"
 
         return chinese
 
@@ -1275,10 +1157,12 @@ def build_course_mind_map_dot(
 
         "digraph CourseMindMap {",
 
-        'graph [rankdir=LR, '
+        'graph ['
+        'rankdir=LR, '
         'bgcolor="transparent", '
-        'nodesep=0.18, '
-        'ranksep=0.65];',
+        'nodesep=0.10, '
+        'ranksep=0.45, '
+        'pad=0.05];',
 
         'node [shape=box, '
         'style="rounded,filled", '
@@ -1286,7 +1170,7 @@ def build_course_mind_map_dot(
         'fontsize=11, '
         'color="#CBD5E1", '
         'fontcolor="#334155", '
-        'margin="0.15,0.10"];',
+        'margin="0.08,0.04"];',
 
         'edge [color="#94A3B8", '
         'arrowhead=none];',
@@ -1523,11 +1407,9 @@ def render_course_mind_map(
         )
 
         st.graphviz_chart(
-
             dot,
-
-            use_container_width=True,
-
+            width="stretch",
+            height=1500,
         )
 
 
@@ -1707,9 +1589,9 @@ def render_transcript_course_detail(
 
     )
 
-    render_course_basic_information(
-        detail
-    )
+    #render_course_basic_information(
+        #detail
+    #)
 
     knowledge_base_course = detail[
         "knowledge_base_course"
@@ -1759,8 +1641,6 @@ def render_transcript_view(
         raise ValueError(
             "Presentation mode must be boolean."
         )
-
-    render_transcript_header()
 
     student = get_current_student()
 
@@ -1814,13 +1694,13 @@ def render_transcript_view(
         "statistics"
     ]
 
-    render_transcript_student_information(
+    #render_transcript_student_information(
 
-        student=display_student,
+        #student=display_student,
 
-        progress=progress,
+        #progress=progress,
 
-    )
+    #)
 
     if not transcript["courses"]:
 
@@ -1829,10 +1709,6 @@ def render_transcript_view(
         )
 
         return
-
-    render_transcript_overview(
-        statistics
-    )
 
     left_column, right_column = st.columns(2)
 

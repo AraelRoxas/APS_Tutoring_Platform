@@ -83,15 +83,24 @@ def get_current_timestamp() -> str:
     )
 
 
-def get_phase_name(phase: int, language: str = "zh") -> str:
+def get_phase_name(
+    phase: int,
+    language: str = "bilingual",
+) -> str:
     """Return the name of a tutoring phase."""
 
     if type(phase) is not int or phase not in TUTORING_PHASES:
         raise ValueError(f"Invalid tutoring phase: {phase}")
 
-    field = "name_en" if language == "en" else "name"
+    phase_info = TUTORING_PHASES[phase]
 
-    return TUTORING_PHASES[phase][field]
+    if language == "en":
+        return phase_info["name_en"]
+
+    if language == "zh":
+        return phase_info["name"]
+
+    return f"{phase_info['name']} — {phase_info['name_en']}"
 
 
 def _validate_text(value, field: str, required: bool = False):

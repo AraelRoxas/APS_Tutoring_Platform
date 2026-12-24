@@ -1,5 +1,6 @@
 
 import streamlit as st
+from pathlib import Path
 
 from repositories.student_repository import (
     load_all_students,
@@ -37,6 +38,36 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+CSS_PATH = (
+    Path(__file__).resolve().parent
+    / "assets"
+    / "styles"
+    / "compact.css"
+)
+
+if CSS_PATH.exists():
+
+    st.markdown(
+        f"<style>{CSS_PATH.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
+    )
+
+st.markdown(
+    """
+    <style>
+
+    /* 全局统计数字样式 */
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
+        font-size: 30px !important;
+        font-weight: 600 !important;
+        color: #1E3A8A !important;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ==========================================
 # Initialize UI

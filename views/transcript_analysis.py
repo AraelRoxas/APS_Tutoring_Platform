@@ -161,7 +161,8 @@ def save_matching_result(
     updated_transcript: dict,
     message: str,
     learn_alias_course_no: int | None = None,
-    keep_manual_dialog_open: bool = False
+    keep_manual_dialog_open: bool = False,
+    keep_classification_dialog_open: bool = False,
 ):
 
     current_transcript = load_transcript_analysis(
@@ -250,7 +251,14 @@ def save_matching_result(
     ] = message
 
     if keep_manual_dialog_open:
-        st.session_state[f"reopen_manual_matching_{student_id}"] = True
+        st.session_state[
+            f"reopen_manual_matching_{student_id}"
+        ] = True
+
+    if keep_classification_dialog_open:
+        st.session_state[
+            f"reopen_classification_{student_id}"
+        ] = True
 
     st.rerun()
 
@@ -1131,6 +1139,14 @@ def classification_review_dialog(
 
     student_id = student["student_id"]
 
+    message = st.session_state.pop(
+        f"transcript_message_{student_id}",
+        None
+    )
+
+    if message:
+        st.success(message)
+
     knowledge_base_courses = load_all_courses()
 
     course_index = {
@@ -1395,7 +1411,8 @@ def classification_review_dialog(
                 student=student,
                 original_transcript=transcript,
                 updated_transcript=updated_transcript,
-                message="课程分类已确认。"
+                message="课程分类已确认。",
+                keep_classification_dialog_open=True
             )
 
         except (ValueError, OSError) as error:
@@ -1427,7 +1444,8 @@ def classification_review_dialog(
                 student=student,
                 original_transcript=transcript,
                 updated_transcript=updated_transcript,
-                message="课程分类已重置。"
+                message="课程分类已重置。",
+                keep_classification_dialog_open=True
             )
 
         except (ValueError, OSError) as error:
@@ -2174,12 +2192,19 @@ else:
             transcript=transcript
         )
 
-    if review_col.button(
+    reopen_classification = st.session_state.pop(
+        f"reopen_classification_{student_id}",
+        False
+    )
+
+    open_classification = review_col.button(
         "人工分类",
         width="stretch",
         disabled=not transcript.get("courses"),
         key=f"review_classification_{student_id}"
-    ):
+    )
+
+    if open_classification or reopen_classification:
 
         classification_review_dialog(
             student=student,

@@ -1,0 +1,79 @@
+/* 1. 页面整体留白 */
+[data-testid="stMainBlockContainer"] {
+    padding-top: 2rem !important;
+    padding-bottom: 1rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    max-width: 100% !important;
+}
+
+/* 2. 组件纵向间距 */
+[data-testid="stVerticalBlock"] {
+    gap: 0.4rem !important;
+}
+
+/* 3. 横向组件间距 */
+[data-testid="stHorizontalBlock"] {
+    gap: 0.6rem !important;
+}
+
+/* 4. 分隔线 */
+hr {
+    margin-top: 0.4rem !important;
+    margin-bottom: 0.4rem !important;
+}
+
+/* 5. 标题留白 */
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4 {
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* 6. 折叠框 */
+[data-testid="stExpander"] summary {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+}
+
+/* 7. 按钮 */
+[data-testid="stButton"] button,
+[data-testid="stDownloadButton"] button {
+    min-height: 2rem !important;
+    padding: 0.25rem 0.75rem !important;
+}
+
+/* 8. 统计数字 */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    font-size: 34px !important;
+    font-weight: 600 !important;
+    color: #1E3A8A !important;
+}
+
+/* 9. 带边框容器 */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    padding: 0.5rem !important;
+}
+
+/* 个性化学习反馈：单行高度 */
+.st-key-personalized_feedback textarea {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 6px 10px !important;
+    line-height: 22px !important;
+}
+
+/* 紧凑型多行文本输入框 */
+.st-key-personalized_feedback textarea,
+.st-key-compact_add_homework textarea,
+.st-key-compact_homework_instructions textarea {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 6px 10px !important;
+    line-height: 22px !important;
+    box-sizing: border-box !important;
+}

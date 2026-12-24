@@ -148,38 +148,6 @@ def render_preparation_header(
 
     st.caption("Preparation Progress")
 
-    with st.container(border=True):
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-
-            st.caption("学生姓名")
-
-            st.write(
-                student.get("name") or "未记录"
-            )
-
-        with col2:
-
-            st.caption("本科专业")
-
-            st.write(
-                student.get("major") or "未记录"
-            )
-
-        with col3:
-
-            st.caption("考试语言")
-
-            st.write(
-                LANGUAGE_LABELS.get(
-                    progress["target_language"],
-                    progress["target_language"],
-                )
-            )
-
-
 # ==========================================
 # 5. Format Percentage
 # ==========================================
@@ -216,7 +184,7 @@ def render_preparation_overview(
         "status_counts"
     ]["needs_improvement"]
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4, col5, col6 = st.columns(6)
 
     col1.metric(
         "课程总数",
@@ -235,8 +203,6 @@ def render_preparation_overview(
         ),
     )
 
-    col4, col5, col6 = st.columns(3)
-
     col4.metric(
         "待优化课程",
         improvement_count,
@@ -251,43 +217,6 @@ def render_preparation_overview(
         "已外语准备",
         course_stats["foreign_ready_count"],
     )
-
-    preparation_ratio = (
-        prepared_count / total
-        if total
-        else 0.0
-    )
-
-    st.progress(
-        preparation_ratio
-    )
-
-    st.caption(
-        f"已准备 {prepared_count} / {total} 门课程"
-    )
-
-    with st.container(border=True):
-
-        col1, col2 = st.columns(2)
-
-        col1.metric(
-            "状态设置率",
-            format_preparation_rate(
-                course_stats["status_set_rate"]
-            ),
-        )
-
-        col2.metric(
-            "实际抽查率",
-            format_preparation_rate(
-                course_stats["assessment_rate"]
-            ),
-        )
-
-        st.caption(
-            "手动修改复习状态不会计入实际课堂抽查次数。"
-        )
-
 
 # ==========================================
 # 7. Render Category Progress
@@ -676,18 +605,23 @@ def render_course_progress_row(
 ) -> None:
 
     col1, col2, col3 = st.columns(
-        [5, 3, 3]
+        [7, 3, 2],
+        gap="small",
+        vertical_alignment="center",
     )
 
     with col1:
 
-        st.write(
-            f"**{course['course_name']}**"
-        )
+        course_name = course["course_name"]
+        english_name = course.get("course_name_en") or ""
+        course_no = course["course_no"]
 
-        st.caption(
-            f"课程序号：{course['course_no']}"
-        )
+        label = f"{course_no:02d} · **{course_name}**"
+
+        if english_name:
+            label += f" — {english_name}"
+
+        st.markdown(label)
 
     with col2:
 
@@ -710,11 +644,8 @@ def render_course_progress_row(
             ]
 
             st.caption(
-                f"第 {session_number} 次辅导"
-            )
-
-            st.caption(
-                assessed_at[:10]
+                f"第 {session_number} 次 · "
+                f"{assessed_at[:10]}"
             )
 
     with col3:
@@ -732,7 +663,6 @@ def render_course_progress_row(
         st.caption(
             "课程身份存在冲突，暂时无法修改状态。"
         )
-
 
 # ==========================================
 # 14. Render Course Management
@@ -792,7 +722,7 @@ def render_course_preparation_management(
         with st.expander(
             f"{CATEGORY_LABELS[category]}"
             f"（{len(category_courses)} 门）",
-            expanded=True,
+            expanded=False,
         ):
 
             for index, course in enumerate(
@@ -827,7 +757,7 @@ def render_knowledge_point_statistics(
         "prepared_count"
     ]
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4, col5, col6 = st.columns(6)
 
     col1.metric(
         "知识点总数",
@@ -845,8 +775,6 @@ def render_knowledge_point_statistics(
             statistics["preparation_rate"]
         ),
     )
-
-    col4, col5, col6 = st.columns(3)
 
     col4.metric(
         "待优化知识点",
@@ -1052,24 +980,22 @@ def render_knowledge_point_progress_row(
 ) -> None:
 
     col1, col2, col3 = st.columns(
-        [5, 3, 3]
+        [7, 3, 2],
+        gap="small",
+        vertical_alignment="center",
     )
 
     with col1:
 
-        st.write(
-            f"**{point['knowledge_point']}**"
-        )
+        chinese_name = point["knowledge_point"]
+        english_name = point.get("knowledge_point_en") or ""
 
-        english_name = point.get(
-            "knowledge_point_en"
-        )
+        label = f"**{chinese_name}**"
 
         if english_name:
+            label += f" — {english_name}"
 
-            st.caption(
-                english_name
-            )
+        st.markdown(label)
 
     with col2:
 
@@ -1079,38 +1005,22 @@ def render_knowledge_point_progress_row(
 
         if latest_assessment is None:
 
-            st.caption(
-                "暂无课堂抽查记录"
-            )
+            st.caption("暂无课堂抽查记录")
 
         else:
 
             st.caption(
-
-                f"第 "
-                f"{latest_assessment['session_number']}"
-                f" 次辅导"
-
-            )
-
-            st.caption(
-                latest_assessment[
-                    "assessed_at"
-                ][:10]
+                f"第 {latest_assessment['session_number']} 次 · "
+                f"{latest_assessment['assessed_at'][:10]}"
             )
 
     with col3:
 
         render_knowledge_point_status_editor(
-
             student=student,
-
             course=course,
-
             point=point,
-
             point_index=point_index,
-
         )
 
 
@@ -1375,7 +1285,7 @@ def render_knowledge_point_preparation_management(
             f"{topic}"
             f"（{len(filtered_points)} 个知识点）",
 
-            expanded=True,
+            expanded=False,
 
         ):
 

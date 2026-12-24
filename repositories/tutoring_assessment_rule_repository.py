@@ -880,6 +880,64 @@ def archive_tutoring_assessment_rules(
 
         return path
 
+# ==========================================
+# Resolve Assessment Rules Version
+# ==========================================
+
+def resolve_assessment_rules_version(
+    rules: dict
+) -> dict:
+
+    with ASSESSMENT_RULES_LOCK:
+
+        candidate = deepcopy(rules)
+
+        validate_tutoring_assessment_rules(candidate)
+
+        versions = list_tutoring_assessment_rules_versions()
+
+        # Compare content without version number.
+
+        candidate_content = deepcopy(candidate)
+        candidate_content.pop("rules_version", None)
+
+        # Reuse an existing version with identical content.
+
+        for version in reversed(versions):
+
+            existing = load_tutoring_assessment_rules_version(
+                version
+            )
+
+            if existing is None:
+                continue
+
+            existing_content = deepcopy(existing)
+            existing_content.pop("rules_version", None)
+
+            if existing_content == candidate_content:
+                return existing
+
+        # Automatically assign a new version.
+
+        if versions:
+
+            latest_version = max(
+                versions,
+                key=get_rules_version_sort_key
+            )
+
+            major, minor, patch = (
+                get_rules_version_sort_key(latest_version)
+            )
+
+            candidate["rules_version"] = (
+                f"{major}.{minor}.{patch + 1}"
+            )
+
+        archive_tutoring_assessment_rules(candidate)
+
+        return candidate
 
 # ==========================================
 # Get Rules for New Tutoring Session
@@ -890,18 +948,26 @@ def get_current_session_assessment_rules(
 
     with ASSESSMENT_RULES_LOCK:
 
-        rules = (
-            load_tutoring_assessment_rules()
-        )
+        rules = load_tutoring_assessment_rules()
 
-        # Archive the exact rules before
-        # binding them to a tutoring session.
-
-        archive_tutoring_assessment_rules(
+        resolved_rules = resolve_assessment_rules_version(
             rules
         )
 
-        return rules
+        # Synchronize the current configuration.
+
+        if resolved_rules != rules:
+
+            path = validate_rules_path(
+                ASSESSMENT_RULES_PATH
+            )
+
+            write_student_json(
+                path,
+                resolved_rules
+            )
+
+        return resolved_rules
 
 
 # ==========================================
@@ -965,13 +1031,9 @@ def save_tutoring_assessment_rules(
 
         candidate = deepcopy(rules)
 
-        validate_tutoring_assessment_rules(
-            candidate
-        )
+        validate_tutoring_assessment_rules(candidate)
 
-        existing = (
-            load_tutoring_assessment_rules()
-        )
+        existing = load_tutoring_assessment_rules()
 
         # Prevent stale configuration updates.
 
@@ -984,38 +1046,16 @@ def save_tutoring_assessment_rules(
 
         # Preserve the previous rules.
 
-        archive_tutoring_assessment_rules(
-            existing
+        resolve_assessment_rules_version(existing)
+
+        # Automatically resolve the new version.
+
+        candidate = resolve_assessment_rules_version(
+            candidate
         )
 
         if candidate == existing:
-
             return existing
-
-        existing_version = (
-            get_rules_version_sort_key(
-                existing["rules_version"]
-            )
-        )
-
-        candidate_version = (
-            get_rules_version_sort_key(
-                candidate["rules_version"]
-            )
-        )
-
-        if candidate_version <= existing_version:
-
-            raise ValueError(
-                "Updated assessment rules require "
-                "a higher version number."
-            )
-
-        # Archive new rules before publication.
-
-        archive_tutoring_assessment_rules(
-            candidate
-        )
 
         path = validate_rules_path(
             ASSESSMENT_RULES_PATH
@@ -1027,7 +1067,6 @@ def save_tutoring_assessment_rules(
         )
 
         return candidate
-
 
 # ==========================================
 # Get Scoring Dimension

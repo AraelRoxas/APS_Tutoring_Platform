@@ -158,66 +158,15 @@ def render_student_information(
     lifecycle_context: dict
 ) -> None:
 
-    statistics = lifecycle_context[
-        "statistics"
-    ]
-
-    next_stage = lifecycle_context[
-        "next_stage"
-    ]
-
     with st.container(border=True):
 
-        st.subheader(
-            student["name"]
-        )
+        st.subheader(student["name"])
 
         st.caption(
             f"{student.get('major', '未记录')} · "
             f"{student.get('student_code') or '无编号'}"
-        )
-
-        col1, col2, col3, col4 = st.columns(4)
-
-        col1.metric(
-
-            "已完成辅导",
-
-            statistics["completed_sessions"],
-
-        )
-
-        col2.metric(
-
-            "当前阶段",
-
-            next_stage["next_phase_name"]
-            or "全部完成",
-
-        )
-
-        col3.metric(
-
-            "已完成阶段",
-
-            f"{statistics['completed_phase_count']}"
-            f"/{statistics['total_phases']}",
-
-        )
-
-        col4.metric(
-
-            "阶段完成率",
-
-            f"{statistics['phase_completion_rate']:.0f}%",
-
-        )
-
-        st.progress(
-
-            statistics["phase_completion_rate"]
-            / 100,
-
+            f" · 已完成辅导 "
+            f"{lifecycle_context['statistics']['completed_sessions']} 次"
         )
 
 
@@ -229,14 +178,13 @@ def render_phase_progress(
     lifecycle_context: dict
 ) -> None:
 
-    st.markdown("#### 教学阶段进度")
-
     phase_progress = lifecycle_context[
         "statistics"
     ]["phase_progress"]
 
     columns = st.columns(
-        len(TUTORING_PHASES)
+        len(TUTORING_PHASES),
+        gap="small",
     )
 
     for column, phase in zip(
@@ -244,42 +192,79 @@ def render_phase_progress(
         phase_progress,
     ):
 
+        status = phase["status"]
+
+        if status == "completed":
+
+            background = "#1E3A8A"
+            text_color = "#FFFFFF"
+            border_color = "#1E3A8A"
+
+        elif status == "current":
+
+            background = "#DBEAFE"
+            text_color = "#1E3A8A"
+            border_color = "#93C5FD"
+
+        else:
+
+            background = "#FFFFFF"
+            text_color = "#64748B"
+            border_color = "#E2E8F0"
+
+        current_label = ""
+
+        if status == "current":
+
+            current_label = """
+            <span style="
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                font-size: 11px;
+                font-weight: 600;
+                color: #1E3A8A;
+            ">
+                当前阶段
+            </span>
+            """
+
         with column:
 
-            with st.container(border=True):
+            st.html(
+                f"""
+                <div style="
+                    position: relative;
+                    background-color: {background};
+                    color: {text_color};
+                    border: 1px solid {border_color};
+                    border-radius: 8px;
+                    padding: 10px 12px;
+                    min-height: 76px;
+                    box-sizing: border-box;
+                ">
 
-                st.caption(
-                    f"PHASE {phase['phase']:02d}"
-                )
+                    {current_label}
 
-                st.markdown(
-                    f"**{phase['name']}**"
-                )
+                    <div style="
+                        font-size: 11px;
+                        font-weight: 500;
+                        margin-bottom: 8px;
+                    ">
+                        PHASE {phase['phase']:02d}
+                    </div>
 
-                st.caption(
-                    phase["name_en"]
-                )
+                    <div style="
+                        font-size: 15px;
+                        font-weight: 600;
+                        line-height: 1.4;
+                    ">
+                        {phase['name']} · {phase['name_en']}
+                    </div>
 
-                status = phase["status"]
-
-                if status == "completed":
-
-                    st.success("已完成")
-
-                elif status == "current":
-
-                    st.info("当前阶段")
-
-                else:
-
-                    st.caption("待开始")
-
-                st.caption(
-
-                    f"辅导次数："
-                    f"{phase['completed_session_count']}",
-
-                )
+                </div>
+                """
+            )
 
 
 # ==========================================

@@ -90,91 +90,6 @@ def render_session_title(
             "辅导进行中"
         )
 
-
-
-# ==========================================
-# Render Session Metrics
-# ==========================================
-
-def render_session_metrics(
-    context: dict
-) -> None:
-
-    session = context["session"]
-
-    info = session["session_info"]
-
-    progress = context["tutoring_progress"]
-
-    phase = info["phase"]
-
-    phase_name = TUTORING_PHASES[
-        phase
-    ]["name"]
-
-    completed_phase_count = progress[
-        "completed_phase_count"
-    ]
-
-    total_phases = len(
-        TUTORING_PHASES
-    )
-
-    completion_rate = (
-        completed_phase_count
-        / total_phases
-        * 100
-    )
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-
-        st.metric(
-
-            label="当前阶段",
-
-            value=phase_name,
-
-        )
-
-        st.caption(
-
-            TUTORING_PHASES[
-                phase
-            ]["name_en"]
-
-        )
-
-    with col2:
-
-        st.metric(
-
-            label="辅导次数",
-
-            value=f"{info['session_number']:02d}",
-
-        )
-
-        st.caption("Session No.")
-
-    with col3:
-
-        st.metric(
-
-            label="阶段完成率",
-
-            value=f"{completion_rate:.0f}%",
-
-        )
-
-        st.caption(
-
-            f"{completed_phase_count}"
-            f" / {total_phases} 阶段"
-
-        )
-
 # ==========================================
 # Render Phase Progress
 # ==========================================
@@ -185,63 +100,94 @@ def render_workspace_phase_progress(
 
     session = context["session"]
 
-    progress = context[
-        "tutoring_progress"
-    ]
+    progress = context["tutoring_progress"]
 
-    current_phase = session[
-        "session_info"
-    ]["phase"]
+    current_phase = session["session_info"]["phase"]
 
     completed_phases = set(
         progress["completed_phases"]
     )
 
     columns = st.columns(
-        len(TUTORING_PHASES)
+        len(TUTORING_PHASES),
+        gap="small",
     )
 
     for column, (phase, phase_info) in zip(
-
         columns,
-
         sorted(TUTORING_PHASES.items()),
-
     ):
+
+        if phase in completed_phases:
+
+            background = "#1E3A8A"
+            text_color = "#FFFFFF"
+            border_color = "#1E3A8A"
+            current_label = ""
+
+        elif phase == current_phase:
+
+            background = "#DBEAFE"
+            text_color = "#1E3A8A"
+            border_color = "#93C5FD"
+
+            current_label = """
+            <span style="
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                font-size: 11px;
+                font-weight: 600;
+                color: #1E3A8A;
+            ">
+                当前阶段
+            </span>
+            """
+
+        else:
+
+            background = "#FFFFFF"
+            text_color = "#64748B"
+            border_color = "#E2E8F0"
+            current_label = ""
 
         with column:
 
-            with st.container(border=True):
+            st.html(
+                f"""
+                <div style="
+                    position: relative;
+                    background-color: {background};
+                    color: {text_color};
+                    border: 1px solid {border_color};
+                    border-radius: 8px;
+                    padding: 10px 12px;
+                    min-height: 76px;
+                    box-sizing: border-box;
+                ">
 
-                st.caption(
-                    f"PHASE {phase:02d}"
-                )
+                    {current_label}
 
-                st.markdown(
+                    <div style="
+                        font-size: 11px;
+                        font-weight: 500;
+                        margin-bottom: 8px;
+                    ">
+                        PHASE {phase:02d}
+                    </div>
 
-                    f"**{phase_info['name']}**"
+                    <div style="
+                        font-size: 15px;
+                        font-weight: 600;
+                        line-height: 1.4;
+                    ">
+                        {phase_info['name']} ·
+                        {phase_info['name_en']}
+                    </div>
 
-                )
-
-                st.caption(
-                    phase_info["name_en"]
-                )
-
-                if phase in completed_phases:
-
-                    st.progress(1.0)
-
-                    st.success("已完成")
-
-                elif phase == current_phase:
-
-                    st.info("进行中")
-
-                else:
-
-                    st.progress(0.0)
-
-                    st.caption("待开始")
+                </div>
+                """
+            )
 
 
 # ==========================================
@@ -389,17 +335,9 @@ def render_active_workspace_header(
         context
     )
 
-    with st.container(border=True):
-
-        render_session_metrics(
-            context
-        )
-
-        st.divider()
-
-        render_workspace_phase_progress(
-            context
-        )
+    render_workspace_phase_progress(
+        context
+    )
 
     render_workspace_controls()
 

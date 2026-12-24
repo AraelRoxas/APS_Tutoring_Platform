@@ -27,10 +27,6 @@ def merge_generated_course(
     if not isinstance(generated_data, dict):
         raise ValueError("Invalid course JSON.")
 
-    # Check course name
-    if generated_data.get("course_name") != course["course_name"]:
-        raise ValueError("Course name does not match.")
-
     # Preserve original course data
     candidate = deepcopy(course)
 

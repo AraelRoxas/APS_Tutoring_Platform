@@ -943,13 +943,13 @@ def get_report_download_filename(
     ).strip(" .")
 
     safe_name = safe_name or "学生"
-
+    
     if report_type == "feedback_excel":
 
         return (
-            f"{safe_name}"
-            f"第{session_number}次"
-            f"辅导反馈.xlsx"
+            f"专业面试辅导反馈表"
+            f"({safe_name})"
+            f"{session_number}.xlsx"
         )
 
     return (

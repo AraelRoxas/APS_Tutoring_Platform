@@ -30,13 +30,13 @@ COMPLETION_KEY_PREFIX = "aps_completion"
 COMPLETION_REPORT_CONFIG = {
 
     "feedback_excel": {
-        "title": "公司反馈表",
+        "title": "反馈表",
         "format": "Excel",
         "icon": ":material/table_view:",
     },
 
     "summary_pdf": {
-        "title": "学生学习报告",
+        "title": "学习报告",
         "format": "PDF",
         "icon": ":material/picture_as_pdf:",
     },

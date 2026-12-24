@@ -11,9 +11,7 @@ from services.tutoring_summary_service import (
     generate_recommendations_from_summary,
     save_session_summary,
     add_homework_task,
-    update_homework_task,
     remove_homework_task,
-    update_homework_instructions,
     save_homework_review,
 )
 
@@ -76,22 +74,6 @@ def get_summary_widget_key(
         f"{name}"
     )
 
-
-# ==========================================
-# 3. Render Summary Header
-# ==========================================
-
-def render_summary_header(
-    context: dict,
-) -> None:
-
-    st.subheader("课堂总结")
-
-    st.caption("Session Summary")
-
-    st.caption(context["title"])
-
-
 # ==========================================
 # 4. Render Assessment Statistics
 # ==========================================
@@ -110,7 +92,10 @@ def render_summary_statistics(
         "statistics"
     ]
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4, col5, col6 = st.columns(
+        6,
+        gap="small",
+    )
 
     col1.metric(
 
@@ -135,8 +120,6 @@ def render_summary_statistics(
         statistics["total_involved_course_count"],
 
     )
-
-    col4, col5, col6 = st.columns(3)
 
     col4.metric(
 
@@ -398,8 +381,6 @@ def initialize_summary_form_state(
     }
     current["recommendations"] = context["feedback_recommendations"]
     homework = context["homework"]
-    current["homework_precautions"] = homework["precautions"]
-    current["next_session_plan"] = homework["next_session_plan"]
 
     for task in homework["tasks"]:
         current[f"homework_content_{task['task_id']}"] = task["content"]
@@ -441,30 +422,22 @@ def render_learning_feedback(
 
     summary = {}
 
-    for field in SUMMARY_FIELDS:
+    with st.container(key="personalized_feedback"):
 
-        summary[field] = st.text_area(
+        for field in SUMMARY_FIELDS:
 
-            SUMMARY_FIELD_LABELS[field],
-
-            placeholder=SUMMARY_PLACEHOLDERS[field],
-
-            height=68,
-
-            key=get_summary_widget_key(
-
-                student,
-
-                session,
-
-                f"field_{field}",
-
-            ),
-
-        ).strip()
+            summary[field] = st.text_area(
+                SUMMARY_FIELD_LABELS[field],
+                placeholder=SUMMARY_PLACEHOLDERS[field],
+                height=68,
+                key=get_summary_widget_key(
+                    student,
+                    session,
+                    f"field_{field}",
+                ),
+            ).strip()
 
     return summary
-
 
 # ==========================================
 # 11. Handle Recommendation Generation
@@ -567,68 +540,31 @@ def render_company_recommendations(
     session: dict,
 ) -> str:
 
-    st.markdown("### 公司辅导建议")
-
-    st.caption(
-        "根据本次抽查记录、课堂总结及已保存的课后任务生成。"
-    )
-
     st.button(
-
-        "生成辅导建议",
-
+        "生成辅导反馈",
         icon=":material/auto_awesome:",
-
         key=get_summary_widget_key(
-
             student,
-
             session,
-
             "generate_recommendations",
-
         ),
-
         on_click=handle_generate_recommendations,
-
         kwargs={
-
             "student": student,
-
             "session": session,
-
         },
-
     )
 
     recommendations = st.text_area(
-
-        "辅导建议",
-
-        height=300,
-
-        placeholder=(
-            "点击上方按钮自动生成，"
-            "也可以直接填写辅导建议……"
-        ),
-
+        "辅导反馈",
+        height=120,
+        placeholder="点击上方按钮自动生成辅导反馈……",
         key=get_summary_widget_key(
-
             student,
-
             session,
-
             "recommendations",
-
         ),
-
         label_visibility="collapsed",
-
-    )
-
-    st.caption(
-        "重新生成将替换当前建议内容，"
-        "生成后仍可手动修改。"
     )
 
     return recommendations.strip()
@@ -877,54 +813,6 @@ def execute_summary_operation(
     }
     st.rerun()
 
-
-# ==========================================
-# 17. Render Homework Statistics
-# ==========================================
-
-def render_homework_statistics(
-    context: dict,
-) -> None:
-
-    homework = context["homework"]
-
-    tasks = homework["tasks"]
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-
-        "课后作业数量",
-
-        len(tasks),
-
-    )
-
-    col2.metric(
-
-        "课后注意事项",
-
-        (
-            "已填写"
-            if homework["precautions"].strip()
-            else "未填写"
-        ),
-
-    )
-
-    col3.metric(
-
-        "下次辅导计划",
-
-        (
-            "已填写"
-            if homework["next_session_plan"].strip()
-            else "未填写"
-        ),
-
-    )
-
-
 # ==========================================
 # 18. Render Add Homework Task
 # ==========================================
@@ -936,54 +824,45 @@ def render_add_homework_task(
 
     st.markdown("#### 添加课后作业")
 
-    with st.form(
+    with st.container(key="compact_add_homework"):
 
-        key=get_summary_widget_key(
-
-            student,
-
-            session,
-
-            "add_homework_form",
-
-        ),
-
-        clear_on_submit=False,
-
-    ):
-
-        content = st.text_area(
-
-            "作业内容",
-
-            placeholder=(
-                "例如：复习计算机网络核心知识点，"
-                "并进行英语脱稿表达练习。"
-            ),
-
-            height=68,
-
+        with st.form(
             key=get_summary_widget_key(
-
                 student,
-
                 session,
-
-                "new_homework_content",
-
+                "add_homework_form",
             ),
+            clear_on_submit=False,
+            border=False,
+        ):
 
-        )
+            content_col, button_col = st.columns(
+                [9, 1],
+                gap="small",
+                vertical_alignment="center",
+            )
 
-        submitted = st.form_submit_button(
+            with content_col:
 
-            "添加作业",
+                content = st.text_area(
+                    "作业内容",
+                    placeholder="请输入课后作业内容……",
+                    height=68,
+                    label_visibility="collapsed",
+                    key=get_summary_widget_key(
+                        student,
+                        session,
+                        "new_homework_content",
+                    ),
+                )
 
-            icon=":material/add:",
+            with button_col:
 
-            use_container_width=True,
-
-        )
+                submitted = st.form_submit_button(
+                    "添加",
+                    icon=":material/add:",
+                    use_container_width=True,
+                )
 
     if submitted:
 
@@ -991,24 +870,15 @@ def render_add_homework_task(
 
         if not content:
 
-            st.warning(
-                "请输入课后作业内容。"
-            )
-
+            st.warning("请输入课后作业内容。")
             return
 
         execute_summary_operation(
-
             student=student,
-
             session=session,
-
             operation=add_homework_task,
-
             success_message="课后作业已添加。",
-
             content=content,
-
         )
 
 
@@ -1025,123 +895,47 @@ def render_homework_task(
 
     task_id = task["task_id"]
 
-    saved_content = task["content"]
-
     with st.container(border=True):
 
-        st.markdown(
-            f"**作业 {index}**"
+        title_col, content_col, delete_col = st.columns(
+            [1, 8, 1],
+            gap="small",
+            vertical_alignment="center",
         )
 
-        st.caption(task_id)
+        with title_col:
 
-        content = st.text_area(
-
-            "作业内容",
-
-
-            height=68,
-
-            key=get_summary_widget_key(
-
-                student,
-
-                session,
-
-                f"homework_content_{task_id}",
-
-            ),
-
-            label_visibility="collapsed",
-
-        ).strip()
-
-        col1, col2 = st.columns(2)
-
-        with col1:
-
-            save_clicked = st.button(
-
-                "保存修改",
-
-                icon=":material/save:",
-
-                use_container_width=True,
-
-                disabled=(
-
-                    not content
-
-                    or content == saved_content
-
-                ),
-
-                key=get_summary_widget_key(
-
-                    student,
-
-                    session,
-
-                    f"save_homework_{task_id}",
-
-                ),
-
+            st.markdown(
+                f"**作业 {index}**"
             )
 
-        with col2:
+        with content_col:
+
+            st.text(
+                task["content"]
+            )
+
+        with delete_col:
 
             delete_clicked = st.button(
-
-                "删除作业",
-
+                "删除",
                 icon=":material/delete:",
-
                 use_container_width=True,
-
                 key=get_summary_widget_key(
-
                     student,
-
                     session,
-
                     f"delete_homework_{task_id}",
-
                 ),
-
-            )
-
-        if save_clicked:
-
-            execute_summary_operation(
-
-                student=student,
-
-                session=session,
-
-                operation=update_homework_task,
-
-                success_message="课后作业已更新。",
-
-                task_id=task_id,
-
-                content=content,
-
             )
 
         if delete_clicked:
 
             execute_summary_operation(
-
                 student=student,
-
                 session=session,
-
                 operation=remove_homework_task,
-
                 success_message="课后作业已删除。",
-
                 task_id=task_id,
-
             )
 
 
@@ -1191,132 +985,6 @@ def render_homework_task_list(
 
         )
 
-
-# ==========================================
-# 21. Render Homework Instructions
-# ==========================================
-
-def render_homework_instructions(
-    student: dict,
-    session: dict,
-    context: dict,
-) -> None:
-
-    homework = context["homework"]
-
-    st.markdown("#### 课后注意事项")
-
-    precautions = st.text_area(
-
-        "课后注意事项",
-
-
-        placeholder=(
-            "例如：避免单纯背诵定义，"
-            "注意专业术语的准确表达，"
-            "尽量进行脱稿练习。"
-        ),
-
-        height=68,
-
-        key=get_summary_widget_key(
-
-            student,
-
-            session,
-
-            "homework_precautions",
-
-        ),
-
-        label_visibility="collapsed",
-
-    ).strip()
-
-    st.markdown("#### 下次辅导计划")
-
-    next_session_plan = st.text_area(
-
-        "下次辅导计划",
-
-
-        placeholder=(
-            "例如：检查核心课程复习情况，"
-            "开展中文模拟面试及重点知识点抽查。"
-        ),
-
-        height=68,
-
-        key=get_summary_widget_key(
-
-            student,
-
-            session,
-
-            "next_session_plan",
-
-        ),
-
-        label_visibility="collapsed",
-
-    ).strip()
-
-    has_changes = (
-
-        precautions != homework["precautions"]
-
-        or next_session_plan
-        != homework["next_session_plan"]
-
-    )
-
-    if has_changes:
-
-        st.caption(
-            "当前注意事项或辅导计划尚未保存。"
-        )
-
-    if st.button(
-
-        "保存注意事项及辅导计划",
-
-        icon=":material/save:",
-
-        use_container_width=True,
-
-        disabled=not has_changes,
-
-        key=get_summary_widget_key(
-
-            student,
-
-            session,
-
-            "save_homework_instructions",
-
-        ),
-
-    ):
-
-        execute_summary_operation(
-
-            student=student,
-
-            session=session,
-
-            operation=update_homework_instructions,
-
-            success_message=(
-                "课后注意事项及下次辅导计划已保存。"
-            ),
-
-            precautions=precautions,
-
-            next_session_plan=next_session_plan,
-
-        )
-
-
 # ==========================================
 # 22. Render Homework Management
 # ==========================================
@@ -1327,52 +995,18 @@ def render_homework_management(
     context: dict,
 ) -> None:
 
-    st.markdown("### 课后作业及注意事项")
-
-    st.caption("Homework and Follow-up Plan")
-
-    render_homework_statistics(
-        context
-    )
+    st.markdown("### 课后作业")
 
     render_homework_task_list(
-
         student=student,
-
         session=session,
-
         context=context,
-
     )
 
     render_add_homework_task(
-
         student=student,
-
         session=session,
-
     )
-
-    st.divider()
-
-    render_homework_instructions(
-
-        student=student,
-
-        session=session,
-
-        context=context,
-
-    )
-
-    st.caption(
-
-        "课后作业修改后，可以重新生成公司辅导建议，"
-
-        "以包含最新的课后任务及辅导计划。"
-
-    )
-
 
 # ==========================================
 # 23. Homework Review Status Labels
@@ -1792,10 +1426,6 @@ def render_summary_view() -> None:
 
         context=context,
 
-    )
-
-    render_summary_header(
-        context
     )
 
     render_summary_feedback(

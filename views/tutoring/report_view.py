@@ -34,11 +34,6 @@ REPORT_LABELS = {
 
         "icon": "material/table_view",
 
-        "description": (
-            "包含六项标准评分、综合评分"
-            "及公司反馈建议。"
-        ),
-
     },
 
     "summary_pdf": {
@@ -50,11 +45,6 @@ REPORT_LABELS = {
         "format": "PDF",
 
         "icon": "material/picture_as_pdf",
-
-        "description": (
-            "包含抽查结果、课堂总结、"
-            "重点复习内容及课后作业。"
-        ),
 
     },
 
@@ -118,11 +108,6 @@ def render_report_header() -> None:
 
     st.caption(
         "Tutoring Reports"
-    )
-
-    st.caption(
-        "根据最近一次已保存的辅导数据"
-        "生成公司反馈表和学生学习报告。"
     )
 
 
@@ -396,10 +381,6 @@ def render_report_card(
         st.caption(
             f"{label['title_en']}"
             f" · {label['format']}"
-        )
-
-        st.caption(
-            label["description"]
         )
 
         st.divider()

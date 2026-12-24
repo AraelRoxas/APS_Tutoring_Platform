@@ -28,21 +28,6 @@ from views.tutoring.workspace_state import (
 
 SCORING_KEY_PREFIX = "aps_scoring"
 
-LANGUAGE_LABELS = {
-    "zh": "中文",
-    "en": "英语",
-    "de": "德语",
-}
-
-SCORE_LABELS = {
-    1: "较差",
-    2: "不足",
-    3: "一般",
-    4: "良好",
-    5: "优秀",
-}
-
-
 # ==========================================
 # 2. Widget Key
 # ==========================================
@@ -516,12 +501,6 @@ def render_scoring_dimension(
 
         )
 
-        if score is not None:
-
-            st.caption(
-                SCORE_LABELS.get(score, "")
-            )
-
         if field == KNOWLEDGE_SCORE_FIELD:
 
             suggested_score = context[
@@ -564,27 +543,31 @@ def render_feedback_dimensions(
 
     scores = {}
 
-    for dimension in context["dimensions"]:
+    dimensions = context["dimensions"]
 
-        field = dimension["field"]
+    for index in range(0, len(dimensions), 2):
 
-        scores[field] = render_scoring_dimension(
+        columns = st.columns(2, gap="small")
 
-            student=student,
+        for col, dimension in zip(
+            columns,
+            dimensions[index:index + 2],
+        ):
 
-            session=session,
+            field = dimension["field"]
 
-            dimension=dimension,
+            with col:
 
-            context=context,
-
-            rules=rules,
-
-            language_scoring_allowed=(
-                language_scoring_allowed
-            ),
-
-        )
+                scores[field] = render_scoring_dimension(
+                    student=student,
+                    session=session,
+                    dimension=dimension,
+                    context=context,
+                    rules=rules,
+                    language_scoring_allowed=(
+                        language_scoring_allowed
+                    ),
+                )
 
     return scores
 
@@ -1107,37 +1090,12 @@ def render_scoring_view() -> None:
 
     )
 
-    render_scoring_header(
-        context
-    )
-
     render_scoring_save_feedback(
-
         student=student,
-
         session=session,
-
     )
 
-    st.divider()
-
-    render_knowledge_scoring_evidence(
-        context
-    )
-
-    st.divider()
-
-    language_scoring_allowed = (
-        render_language_scoring_evidence(
-
-            context=context,
-
-            rules=rules,
-
-        )
-    )
-
-    st.divider()
+    language_scoring_allowed = True
 
     scores = render_feedback_dimensions(
 
