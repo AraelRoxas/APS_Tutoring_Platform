@@ -8,6 +8,18 @@ from repositories.student_repository import (
     create_student_directory
 )
 
+from repositories.student_repository import (
+    load_all_students,
+)
+
+from repositories.transcript_repository import (
+    load_transcript_analysis,
+)
+
+from repositories.course_repository import (
+    load_all_courses,
+)
+
 # ==========================================
 # Add New Student
 # ==========================================
@@ -155,6 +167,123 @@ def update_student(
 
     return student
 
+
+# ==========================================
+# Complete Student Analysis
+# ==========================================
+
+def complete_student_analysis(
+    students: list,
+    student_id: str,
+    expected_transcript: dict,
+) -> dict:
+
+    # Load latest persistent student data
+    student = get_student_by_id(
+        load_all_students(),
+        student_id
+    )
+
+    if student is None:
+        raise ValueError("未找到指定学生。")
+
+    # Validate current student status
+    if student["status"] != "analysing":
+        raise ValueError("只有待分析学生可以执行此操作。")
+
+    # Load saved transcript
+    transcript = load_transcript_analysis(
+        student
+    )
+
+    if transcript is None:
+        raise ValueError("请先保存学生成绩单。")
+
+    if transcript != expected_transcript:
+        raise ValueError(
+            "成绩单内容已发生变化，请刷新页面后重新确认。"
+        )
+
+    courses = transcript.get("courses", [])
+
+    if not courses:
+        raise ValueError("成绩单中没有课程。")
+
+    # Validate course matching
+    unmatched_courses = [
+        course
+        for course in courses
+        if (
+            course.get("matching", {}).get("status")
+            != "matched"
+            or not course.get("course_id")
+        )
+    ]
+
+    if unmatched_courses:
+        raise ValueError(
+            f"仍有 {len(unmatched_courses)} 门课程尚未完成匹配。"
+        )
+
+    # Validate course classification
+    unclassified_courses = [
+        course
+        for course in courses
+        if (
+            course.get("classification", {}).get("status")
+            != "classified"
+        )
+    ]
+
+    if unclassified_courses:
+        raise ValueError(
+            f"仍有 {len(unclassified_courses)} 门课程尚未完成分类。"
+        )
+
+    # Validate knowledge base references
+    valid_course_ids = {
+        course["course_id"]
+        for course in load_all_courses()
+    }
+
+    missing_references = [
+        course
+        for course in courses
+        if course["course_id"] not in valid_course_ids
+    ]
+
+    if missing_references:
+        raise ValueError(
+            f"存在 {len(missing_references)} 门无效的知识库课程引用。"
+        )
+
+    # Prepare status transition
+    updated_student = student.copy()
+
+    updated_student["status"] = "in_progress"
+
+    # Save student and move persistent directory
+    saved_student = save_student(
+        updated_student
+    )
+
+    # Update session data
+    cached_student = get_student_by_id(
+        students,
+        student_id
+    )
+
+    if cached_student is not None:
+
+        cached_student.update(saved_student)
+
+    else:
+
+        students.append(saved_student)
+
+    return saved_student
+
+
 # ==========================================
 # Delete Student
 # ==========================================
@@ -250,147 +379,3 @@ def sort_students_by_latest_date(students: list) -> list:
         reverse=True
     )
 
-# ==========================================
-# Create Empty Transcript
-# ==========================================
-
-def create_empty_transcript(student: dict) -> dict:
-
-    return {
-        "schema_version": "1.0",
-        "student_id": student["student_id"],
-        "student_code": student["student_code"],
-        "major": student["major"],
-        "course_count": 0,
-        "courses": []
-    }
-
-# ==========================================
-# Create Course Object
-# ==========================================
-
-def create_course(
-    course_no,
-    course_name,
-    grade
-) -> dict:
-
-    return {
-        "course_no": course_no,
-        "course_name": course_name,
-        "grade": grade,
-        "course_category": None,
-        "course_tags": [],
-        "knowledge_domains": [],
-        "course_commonality": None,
-        "course_introduction": None,
-        "mind_map": []
-    }
-
-# ==========================================
-# Update Transcript Courses
-# ==========================================
-
-def update_transcript_courses(
-    transcript: dict,
-    edited_rows: list
-) -> dict:
-
-    original_courses = {
-        course["course_no"]: course
-        for course in transcript.get("courses", [])
-    }
-
-    updated_courses = []
-
-    for row in edited_rows:
-
-        raw_name = row.get("Course Name")
-
-        course_name = (
-            str(raw_name).strip()
-            if raw_name is not None
-            else ""
-        )
-
-        raw_grade = row.get("Grade")
-
-        grade = (
-            str(raw_grade).strip()
-            if raw_grade is not None
-            else ""
-        )
-
-        # Ignore completely empty rows
-        if not course_name and not grade:
-            continue
-
-        if not course_name:
-
-            raise ValueError(
-                "课程名称不能为空。"
-            )
-
-        # Normalize grade
-        if not grade:
-
-            grade = None
-
-        else:
-
-            try:
-
-                numeric_grade = float(grade)
-
-                if numeric_grade.is_integer():
-                    grade = int(numeric_grade)
-                elif grade.lower() not in (
-                    "nan", "inf", "-inf",
-                    "infinity", "-infinity"
-                ):
-                    grade = numeric_grade
-
-            except ValueError:
-
-                pass
-
-        # Find the original course
-        original_no = row.get("Course No.")
-
-        original_course = original_courses.get(
-            original_no
-        )
-
-        # Preserve existing analysis if the name is unchanged
-        if (
-            original_course
-            and original_course["course_name"] == course_name
-        ):
-
-            course = original_course.copy()
-
-            course["grade"] = grade
-
-        else:
-
-            # Initialize new or renamed courses
-            course = create_course(
-                course_no=0,
-                course_name=course_name,
-                grade=grade
-            )
-
-        # Regenerate continuous course numbers
-        course["course_no"] = len(updated_courses) + 1
-
-        updated_courses.append(course)
-
-    updated_transcript = transcript.copy()
-
-    updated_transcript["courses"] = updated_courses
-
-    updated_transcript["course_count"] = len(
-        updated_courses
-    )
-
-    return updated_transcript

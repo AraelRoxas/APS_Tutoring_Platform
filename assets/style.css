@@ -1,0 +1,1367 @@
+
+/* ==========================================
+   APS Tutoring Platform
+   Global Design System V1.1
+   ========================================== */
+
+
+/* ==========================================
+   01. Design Tokens
+   ========================================== */
+
+:root {
+
+    --aps-primary: #2563EB;
+    --aps-primary-hover: #1D4ED8;
+    --aps-primary-light: #EFF6FF;
+
+    --aps-sidebar: #17243A;
+    --aps-sidebar-hover: #243650;
+    --aps-sidebar-active: #304E78;
+    --aps-sidebar-text: #CBD5E1;
+
+    --aps-background: #F5F7FB;
+    --aps-surface: #FFFFFF;
+
+    --aps-text: #17243A;
+    --aps-text-secondary: #64748B;
+
+    --aps-border: #E2E8F0;
+
+    --aps-success: #16A34A;
+    --aps-warning: #D97706;
+    --aps-error: #DC2626;
+
+    --aps-radius-sm: 6px;
+    --aps-radius-md: 10px;
+    --aps-radius-lg: 14px;
+
+    --aps-shadow-sm:
+        0 1px 3px rgba(15, 23, 42, 0.04);
+
+    --aps-shadow-md:
+        0 4px 16px rgba(15, 23, 42, 0.06);
+
+    --aps-gap: 0.85rem;
+
+    --aps-divider-top: 0.15rem;
+    --aps-divider-bottom: 0.4rem;
+
+    --aps-font:
+        "Inter",
+        "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+}
+
+
+/* ==========================================
+   02. Application Background
+   ========================================== */
+
+[data-testid="stAppViewContainer"] {
+
+    background-color: var(--aps-background);
+}
+
+[data-testid="stMain"] {
+
+    background-color: var(--aps-background);
+}
+
+[data-testid="stMainBlockContainer"] {
+
+    padding-top: 4rem !important;
+    padding-bottom: 1.5rem !important;
+
+    padding-left: 2rem;
+    padding-right: 2rem;
+
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   03. Header and Toolbar
+   ========================================== */
+
+[data-testid="stHeader"] {
+
+    background-color: var(--aps-background);
+
+
+    box-shadow: none;
+
+    border-bottom: none;
+}
+
+
+
+[data-testid="stAppDeployButton"] {
+
+    display: none !important;
+}
+
+#MainMenu {
+
+    display: none !important;
+}
+
+
+/* ==========================================
+   04. Typography
+   ========================================== */
+
+[data-testid="stMarkdownContainer"] {
+
+    font-family: var(--aps-font);
+}
+
+[data-testid="stMarkdownContainer"] p {
+
+    font-size: 0.875rem;
+
+    line-height: 1.6;
+}
+
+[data-testid="stMain"] h1 {
+
+    line-height: 1.4;
+    font-size: 1.85rem;
+
+    font-weight: 700;
+
+    letter-spacing: normal;
+
+    color: var(--aps-text);
+
+    padding-top: 0;
+
+    padding-bottom: 0.25rem;
+}
+
+[data-testid="stMain"] h2 {
+
+    line-height: 1.5;
+    font-size: 1.3rem;
+
+    font-weight: 650;
+
+    letter-spacing: normal;
+
+    color: var(--aps-text);
+
+    padding-top: 0.3rem;
+
+    padding-bottom: 0.25rem;
+}
+
+[data-testid="stMain"] h3 {
+
+    line-height: 1.5;
+    font-size: 1.05rem;
+
+    font-weight: 600;
+
+    color: var(--aps-text);
+
+    padding-top: 0.25rem;
+
+    padding-bottom: 0.2rem;
+}
+
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+[data-testid="stCaptionContainer"] p {
+
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================
+   05. Vertical Layout
+   ========================================== */
+
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+
+    gap: var(--aps-gap);
+}
+
+
+/* ==========================================
+   06. Divider
+   ========================================== */
+
+[data-testid="stMarkdownContainer"] hr {
+
+    border: none;
+
+    border-top:
+        1px solid var(--aps-border);
+
+    margin-top:
+        var(--aps-divider-top) !important;
+
+    margin-bottom:
+        var(--aps-divider-bottom) !important;
+}
+
+
+/* ==========================================
+   07. Sidebar
+   ========================================== */
+
+[data-testid="stSidebar"] {
+
+    background-color: var(--aps-sidebar);
+
+    border-right: none;
+
+    width: 240px !important;
+
+    min-width: 240px !important;
+
+    max-width: 240px !important;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stSidebarContent"] {
+
+    background-color: var(--aps-sidebar);
+}
+
+[data-testid="stSidebar"]
+[data-testid="stMarkdownContainer"] {
+
+    color: var(--aps-sidebar-text);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stMarkdownContainer"] p {
+
+    color: var(--aps-sidebar-text);
+}
+
+[data-testid="stSidebar"]
+[data-testid="stCaptionContainer"] p {
+
+    color: #94A3B8;
+}
+
+[data-testid="stSidebarNav"] {
+
+    padding-top: 0.75rem;
+}
+
+[data-testid="stSidebarNavLink"] {
+
+    border-radius: var(--aps-radius-sm);
+
+    margin-bottom: 0.2rem;
+
+    padding: 0.6rem 0.75rem;
+    min-height: 42px;
+    font-size: 14px;
+
+    color: var(--aps-sidebar-text);
+}
+
+[data-testid="stSidebarNavLink"] span {
+
+    color: inherit;
+}
+
+[data-testid="stSidebarNavLink"]:hover {
+
+    background-color: var(--aps-sidebar-hover);
+
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+
+    background-color: var(--aps-sidebar-active);
+
+    color: #FFFFFF;
+
+    font-weight: 600;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stMarkdownContainer"] hr {
+
+    border-color: #34445B;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stSidebarUserContent"] {
+
+    padding-left: 12px !important;
+
+    padding-right: 12px !important;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a {
+
+    padding-left: 10px !important;
+
+    padding-right: 8px !important;
+
+    gap: 8px !important;
+}
+
+/* ==========================================
+   Sidebar Page Link Icons
+   ========================================== */
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a {
+
+    color: #CBD5E1 !important;
+}
+
+
+/* Default Icon Color */
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"]
+[data-testid="stIconMaterial"],
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] svg {
+
+    color: #CBD5E1 !important;
+
+    font-size: 20px !important;
+
+    opacity: 1 !important;
+}
+
+
+/* Hover Icon Color */
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a:hover
+[data-testid="stIconMaterial"],
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a:hover svg {
+
+    color: #FFFFFF !important;
+}
+
+
+/* Active Icon Color */
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a[aria-current="page"]
+[data-testid="stIconMaterial"],
+
+[data-testid="stSidebar"]
+[data-testid="stPageLink"] a[aria-current="page"] svg {
+
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   08. Bordered Containers
+   ========================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"]:has(
+    > div[style*="border"]
+) {
+
+    border-radius: var(--aps-radius-md);
+}
+
+
+/* ==========================================
+   09. Metric Cards
+   ========================================== */
+
+[data-testid="stMetric"] {
+
+    background-color: var(--aps-surface);
+
+    border: 1px solid var(--aps-border);
+
+    border-radius: var(--aps-radius-md);
+
+    padding: 0.9rem 1rem;
+
+    box-shadow: var(--aps-shadow-sm);
+
+    min-height: 90px;
+}
+
+[data-testid="stMetricLabel"] p {
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+
+    color: var(--aps-text-secondary);
+}
+
+[data-testid="stMetricValue"] {
+
+    font-size: 1.85rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.04em;
+
+    color: var(--aps-text);
+}
+
+[data-testid="stMetricDelta"] {
+
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================
+   10. Standard Buttons
+   ========================================== */
+
+[data-testid="stButton"] button,
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stDownloadButton"] button {
+
+    border-radius: var(--aps-radius-sm);
+
+    min-height: 2.2rem;
+
+    padding: 0.35rem 0.85rem;
+
+    font-weight: 500;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+/* Primary Buttons */
+
+[data-testid="stBaseButton-primary"] {
+
+    background-color: var(--aps-primary);
+
+    border-color: var(--aps-primary);
+
+    color: #FFFFFF;
+}
+
+[data-testid="stBaseButton-primary"]:hover {
+
+    background-color: var(--aps-primary-hover);
+
+    border-color: var(--aps-primary-hover);
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 2px 6px rgba(37, 99, 235, 0.18);
+}
+
+
+/* Secondary Buttons */
+
+[data-testid="stBaseButton-secondary"] {
+
+    background-color: var(--aps-surface);
+
+    border-color: var(--aps-border);
+
+    color: var(--aps-text);
+}
+
+[data-testid="stBaseButton-secondary"]:hover {
+
+    background-color: var(--aps-primary-light);
+
+    border-color: var(--aps-primary);
+
+    color: var(--aps-primary);
+}
+
+
+/* Disabled Buttons */
+
+[data-testid="stButton"] button:disabled,
+[data-testid="stFormSubmitButton"] button:disabled {
+
+    opacity: 0.5;
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   11. Input Fields
+   ========================================== */
+
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea {
+
+    font-family: var(--aps-font);
+
+    font-size: 0.875rem;
+}
+
+[data-testid="stTextInput"]
+[data-baseweb="input"],
+
+[data-testid="stNumberInput"]
+[data-baseweb="input"],
+
+[data-testid="stTextArea"]
+[data-baseweb="textarea"],
+
+[data-testid="stSelectbox"]
+[data-baseweb="select"] > div,
+
+[data-testid="stMultiSelect"]
+[data-baseweb="select"] > div {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-sm);
+
+    border-color: var(--aps-border);
+}
+
+[data-testid="stWidgetLabel"] p {
+
+    font-size: 0.8rem;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   12. Data Tables
+   ========================================== */
+
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+
+    border: 1px solid var(--aps-border);
+
+    border-radius: var(--aps-radius-md);
+
+
+    background-color: var(--aps-surface);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* ==========================================
+   13. Expanders
+   ========================================== */
+
+[data-testid="stExpander"] details {
+
+    background-color: var(--aps-surface);
+
+    border: 1px solid var(--aps-border);
+
+    border-radius: var(--aps-radius-md);
+}
+
+[data-testid="stExpander"] summary {
+
+    font-weight: 500;
+
+    padding: 0.65rem 0.85rem;
+}
+
+[data-testid="stExpander"] summary:hover {
+
+    background-color: #F8FAFC;
+
+    border-radius: var(--aps-radius-md);
+}
+
+
+/* ==========================================
+   14. Standard Tabs
+   ========================================== */
+
+[data-testid="stTabs"]
+[data-baseweb="tab-list"] {
+
+    gap: 0.5rem;
+
+    border-bottom:
+        1px solid var(--aps-border);
+}
+
+[data-testid="stTabs"]
+[data-baseweb="tab"] {
+
+    padding: 0.6rem 0.9rem;
+
+    font-size: 0.875rem;
+
+    font-weight: 500;
+
+    color: var(--aps-text-secondary);
+}
+
+[data-testid="stTabs"]
+[data-baseweb="tab"][aria-selected="true"] {
+
+    color: var(--aps-primary);
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   15. Segmented Navigation
+   ========================================== */
+
+[data-testid="stSegmentedControl"] {
+
+    padding-top: 0.15rem;
+
+    padding-bottom: 0.15rem;
+}
+
+[data-testid="stSegmentedControl"] button {
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+
+    min-height: 2.3rem;
+}
+
+[data-testid="stSegmentedControl"]
+button[aria-pressed="true"] {
+
+    background-color: var(--aps-primary-light);
+
+    color: var(--aps-primary);
+
+    border-color: var(--aps-primary);
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   16. Progress Bars
+   ========================================== */
+
+[data-testid="stProgress"]
+[role="progressbar"] {
+
+    border-radius: 999px;
+}
+
+
+/* ==========================================
+   17. Alerts
+   ========================================== */
+
+[data-testid="stAlert"] {
+
+    border-radius: var(--aps-radius-sm);
+}
+
+[data-testid="stAlert"]
+[data-testid="stMarkdownContainer"] p {
+
+    font-size: 0.825rem;
+}
+
+
+/* ==========================================
+   18. Dialogs
+   ========================================== */
+
+[data-testid="stDialog"]
+[role="dialog"] {
+
+    border-radius: var(--aps-radius-lg);
+
+    background-color: var(--aps-surface);
+
+    box-shadow:
+        0 12px 40px rgba(15, 23, 42, 0.18);
+}
+
+[data-testid="stDialog"]
+[data-testid="stVerticalBlock"] {
+
+    gap: 0.65rem;
+}
+
+
+/* ==========================================
+   19. Forms
+   ========================================== */
+
+[data-testid="stForm"] {
+
+    background-color: var(--aps-surface);
+
+    border-color: var(--aps-border);
+
+    border-radius: var(--aps-radius-md);
+}
+
+
+/* ==========================================
+   20. JSON and Code Blocks
+   ========================================== */
+
+[data-testid="stJson"],
+[data-testid="stCode"] {
+
+    border-radius: var(--aps-radius-sm);
+}
+
+
+/* ==========================================
+   21. Keyboard Focus
+   ========================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+
+    outline: 2px solid var(--aps-primary);
+
+    outline-offset: 2px;
+}
+
+
+/* ==========================================
+   22. Responsive Layout
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        padding-left: 1rem;
+
+        padding-right: 1rem;
+    }
+
+    [data-testid="stMetricValue"] {
+
+        font-size: 1.5rem;
+    }
+
+    [data-testid="stMain"] h1 {
+
+        font-size: 1.5rem;
+    }
+}
+
+/* ==========================================
+   23. Application Branding
+   ========================================== */
+
+.aps-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 4px 4px 8px;
+
+    user-select: none;
+}
+
+.aps-brand-logo {
+
+    width: 46px;
+
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.aps-brand-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.aps-brand-title {
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    letter-spacing: normal;
+
+    color: #FFFFFF;
+
+    white-space: normal;
+}
+
+.aps-brand-subtitle {
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #94A3B8;
+
+    white-space: normal;
+
+    margin-top: 2px;
+}
+
+
+/* Brand Divider */
+
+.aps-brand-divider {
+
+    height: 1px;
+
+    background-color: #34445B;
+
+    margin-top: 6px;
+
+    margin-bottom: 8px;
+}
+
+
+/* Navigation Section Label */
+
+.aps-navigation-label {
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    color: #94A3B8;
+
+    padding-left: 4px;
+
+    padding-bottom: 4px;
+}
+
+
+/* ==========================================
+   24. Sidebar Footer
+   ========================================== */
+
+.aps-sidebar-footer {
+
+    border-top: 1px solid #34445B;
+
+    padding-top: 16px;
+
+    margin-top: 24px;
+
+    padding-left: 4px;
+
+    padding-bottom: 12px;
+}
+
+.aps-footer-title {
+
+    color: #CBD5E1;
+
+    font-size: 11px;
+
+    font-weight: 500;
+}
+
+.aps-footer-version {
+
+    color: #94A3B8;
+
+    font-size: 10px;
+
+    margin-top: 4px;
+}
+/* 25. Sidebar navigation compatibility */
+[data-testid="stSidebar"] [data-testid="stPageLink"] a,
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    min-height: 42px;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--aps-radius-sm);
+    color: var(--aps-sidebar-text);
+    font-size: 14px;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover,
+[data-testid="stSidebar"] [data-testid="stPageLink"] a[aria-current="page"] {
+    background-color: var(--aps-sidebar-active);
+    color: #FFFFFF;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a svg,
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] svg {
+    color: #CBD5E1;
+}
+[data-testid="stSidebar"] [data-testid="stPageLink"] p,
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: inherit;
+}
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {
+    color: #CBD5E1;
+}
+
+/* ==========================================
+   25. Student Management
+   ========================================== */
+
+
+/* Student List Container */
+
+.st-key-student_list_container {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Student List Header */
+
+.st-key-student_list_container h2,
+.st-key-student_list_container h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Student List Caption */
+
+.st-key-student_list_container
+[data-testid="stCaptionContainer"] {
+
+    text-align: right;
+}
+
+
+/* Student Name Buttons */
+
+.st-key-student_list_container
+[data-testid="stButton"] button {
+
+    min-height: 2rem;
+
+    padding: 0.25rem 0.65rem;
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+}
+
+
+/* Student Name Button Hover */
+
+.st-key-student_list_container
+[data-testid="stButton"] button:hover {
+
+    background-color: var(--aps-primary-light);
+
+    border-color: var(--aps-primary);
+
+    color: var(--aps-primary);
+}
+
+/* ==========================================
+   26. Student Profile
+   ========================================== */
+
+
+/* Student Profile Container */
+
+.st-key-student_profile_container {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Student Profile Heading */
+
+.st-key-student_profile_container h2,
+.st-key-student_profile_container h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Student Profile Caption */
+
+.st-key-student_profile_container
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+
+/* Start Tutoring Container */
+
+.st-key-start_tutoring_container {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-end;
+}
+
+
+/* Start Tutoring Button Alignment */
+
+.st-key-start_tutoring_container
+[data-testid="stButton"] {
+
+    display: flex;
+
+    justify-content: flex-end;
+}
+
+
+/* Start Tutoring Button */
+
+.st-key-start_tutoring_container button {
+
+    width: 120px;
+
+    max-width: 100%;
+
+    height: 100px;
+
+    min-height: 100px;
+
+    border-radius: var(--aps-radius-md);
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    background-color: var(--aps-primary);
+
+    border-color: var(--aps-primary);
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+
+/* Start Tutoring Button Hover */
+
+.st-key-start_tutoring_container button:hover {
+
+    background-color: var(--aps-primary-hover);
+
+    border-color: var(--aps-primary-hover);
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+
+/* Start Tutoring Button Active */
+
+.st-key-start_tutoring_container button:active {
+
+    background-color: #1E40AF;
+
+    border-color: #1E40AF;
+
+    color: #FFFFFF;
+}
+
+/* ==========================================
+   27. Transcript Analysis
+   ========================================== */
+
+
+/* Transcript Student Overview */
+
+.st-key-transcript_overview_container {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Transcript Overview Heading */
+
+.st-key-transcript_overview_container h2,
+.st-key-transcript_overview_container h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Transcript Overview Caption */
+
+.st-key-transcript_overview_container
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+
+/* Transcript Overview Metrics */
+
+.st-key-transcript_overview_container
+[data-testid="stMetricValue"] {
+
+    font-weight: 600;
+}
+
+/* ==========================================
+   28. Course Knowledge Base
+   ========================================== */
+
+
+/* Knowledge Base Progress Container */
+
+.st-key-knowledge_base_progress {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Course Actions Container */
+
+.st-key-knowledge_base_actions {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Course Actions Heading */
+
+.st-key-knowledge_base_actions h2,
+.st-key-knowledge_base_actions h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Course Actions Caption */
+
+.st-key-knowledge_base_actions
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+
+/* Course Actions Buttons */
+
+.st-key-knowledge_base_actions
+[data-testid="stButton"] button {
+
+    min-height: 2.5rem;
+
+    font-weight: 500;
+}
+
+/* ==========================================
+   29. Matching Rule Management
+   ========================================== */
+
+
+/* Configuration Controls Container */
+
+.st-key-matching_rule_config_controls {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Configuration Control Buttons */
+
+.st-key-matching_rule_config_controls
+[data-testid="stButton"] button {
+
+    min-height: 2.5rem;
+
+    font-weight: 500;
+}
+
+
+/* Configuration Status Caption */
+
+.st-key-matching_rule_config_controls
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+
+/* Configuration Warning */
+
+.st-key-matching_rule_config_controls
+[data-testid="stAlert"] {
+
+    border-radius: var(--aps-radius-md);
+}
+
+/* ==========================================
+   30. Major Family Management
+   ========================================== */
+
+
+/* Major Mapping Overview Container */
+
+.st-key-major_mapping_overview {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Major Mapping Overview Heading */
+
+.st-key-major_mapping_overview h2,
+.st-key-major_mapping_overview h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Major Mapping Metrics */
+
+.st-key-major_mapping_overview
+[data-testid="stMetricValue"] {
+
+    font-weight: 600;
+}
+
+
+/* Major Mapping Caption */
+
+.st-key-major_mapping_overview
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}
+
+/* ==========================================
+   31. Classification Rules Dialog
+   ========================================== */
+
+
+/* Classification Rules Overview */
+
+.st-key-classification_rules_overview {
+
+    background-color: var(--aps-surface);
+
+    border-radius: var(--aps-radius-lg);
+
+    box-shadow: var(--aps-shadow-sm);
+}
+
+
+/* Overview Heading */
+
+.st-key-classification_rules_overview h2,
+.st-key-classification_rules_overview h3 {
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+/* Overview Metrics */
+
+.st-key-classification_rules_overview
+[data-testid="stMetricValue"] {
+
+    font-weight: 600;
+}
+
+
+/* Overview Caption */
+
+.st-key-classification_rules_overview
+[data-testid="stCaptionContainer"] {
+
+    color: var(--aps-text-secondary);
+}

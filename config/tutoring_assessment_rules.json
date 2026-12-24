@@ -1,0 +1,250 @@
+
+{
+    "schema_version": "1.0",
+    "rules_version": "1.0",
+    "name": "APS专业辅导标准化评分体系",
+    "name_en": "APS Tutoring Assessment System",
+    "visibility": "teacher_only",
+    "dimensions": [
+        {
+            "field": "basic_knowledge",
+            "name": "专业知识掌握情况",
+            "name_en": "Professional Knowledge",
+            "company_label": "专业基本概念、基本知识、词汇的掌握程度",
+            "description": "根据本次辅导中实际抽查的知识点，评价学生对专业知识的理解、掌握及运用程度，不受回答语言影响。",
+            "assessment_method": "automatic_with_manual_override",
+            "allowed_scores": [1, 2, 3, 4, 5],
+            "weight": 30,
+            "criteria": [
+                {
+                    "score": 1,
+                    "label": "未掌握",
+                    "description": "无法解释知识点的基本概念，不能回答基础专业问题，或回答存在根本性错误。"
+                },
+                {
+                    "score": 2,
+                    "label": "掌握不足",
+                    "description": "了解部分专业概念，但存在明显知识缺失或理解错误，需要老师大量提示才能完成回答。"
+                },
+                {
+                    "score": 3,
+                    "label": "基本掌握",
+                    "description": "能够正确回答基本概念及主要内容，但对原理、公式、图像或实际应用的理解不够完整。"
+                },
+                {
+                    "score": 4,
+                    "label": "良好掌握",
+                    "description": "能够独立、正确且较完整地解释知识点，掌握相关原理，并能够回答常规专业追问。"
+                },
+                {
+                    "score": 5,
+                    "label": "熟练掌握",
+                    "description": "能够准确、深入地解释知识点及其原理，熟练运用相关知识，并能够独立回答进一步的专业追问。"
+                }
+            ]
+        },
+        {
+            "field": "language_expression",
+            "name": "语言表达程度",
+            "name_en": "Language Expression",
+            "company_label": "语言表达程度",
+            "description": "根据学生目标考试语言的实际表现，评价语言流畅性、准确性、专业词汇运用及交流能力，不直接评价专业知识正确性。",
+            "assessment_method": "manual",
+            "allowed_scores": [1, 2, 3, 4, 5],
+            "weight": 25,
+            "criteria": [
+                {
+                    "score": 1,
+                    "label": "表达困难",
+                    "description": "无法使用目标考试语言完成基本回答，难以理解简单提问，严重依赖中文或老师翻译。"
+                },
+                {
+                    "score": 2,
+                    "label": "基础表达",
+                    "description": "能够使用简单词汇及短句回答，但频繁停顿，词汇和语法错误较多，需要老师反复协助。"
+                },
+                {
+                    "score": 3,
+                    "label": "基本流畅",
+                    "description": "能够使用完整句子回答，虽然存在语法、词汇或流畅性问题，但基本不影响理解和交流。"
+                },
+                {
+                    "score": 4,
+                    "label": "良好表达",
+                    "description": "表达较为流畅，能够正确使用主要专业词汇，理解常规追问，少量语言错误不影响交流。"
+                },
+                {
+                    "score": 5,
+                    "label": "熟练表达",
+                    "description": "表达自然、流畅且准确，能够熟练使用专业词汇，理解进一步的提问，并独立完成专业交流。"
+                }
+            ]
+        },
+        {
+            "field": "knowledge_accuracy",
+            "name": "知识点正确阐述程度",
+            "name_en": "Knowledge Presentation",
+            "company_label": "知识点的正确阐述程度",
+            "description": "评价学生介绍专业知识时的内容准确性、逻辑结构、表达清晰程度、完整性及辅助说明能力。",
+            "assessment_method": "manual",
+            "allowed_scores": [1, 2, 3, 4, 5],
+            "weight": 20,
+            "criteria": [
+                {
+                    "score": 1,
+                    "label": "无法阐述",
+                    "description": "无法形成有效的知识点介绍，回答内容混乱，缺乏明确主题或存在严重概念错误。"
+                },
+                {
+                    "score": 2,
+                    "label": "阐述不清",
+                    "description": "能够说出部分知识内容，但缺乏明确逻辑及组织结构，需要老师大量引导才能完成介绍。"
+                },
+                {
+                    "score": 3,
+                    "label": "基本清晰",
+                    "description": "能够正确介绍基本概念及主要内容，具有基本逻辑结构，但阐述不够完整或重点不够突出。"
+                },
+                {
+                    "score": 4,
+                    "label": "清晰完整",
+                    "description": "概念准确、结构清晰、重点明确，能够独立完成知识点介绍，并根据需要说明相关原理。"
+                },
+                {
+                    "score": 5,
+                    "label": "专业阐述",
+                    "description": "表达准确、逻辑严谨、层次分明，能够根据知识点性质恰当地结合公式、图像、计算或实例辅助说明。"
+                }
+            ]
+        },
+        {
+            "field": "knowledge_analysis",
+            "name": "专业知识点分析情况",
+            "name_en": "Knowledge Analysis",
+            "company_label": "专业知识点的分析情况",
+            "description": "通过综合提问、知识点对比及课程思维导图介绍，评价学生对知识之间的逻辑关系、适用条件及综合应用的理解能力。",
+            "assessment_method": "manual",
+            "allowed_scores": [1, 2, 3, 4, 5],
+            "weight": 15,
+            "assessment_sources": [
+                "comprehensive_question",
+                "knowledge_comparison",
+                "mind_map_presentation"
+            ],
+            "criteria": [
+                {
+                    "score": 1,
+                    "label": "缺乏分析能力",
+                    "description": "无法解释知识点之间的关系，无法进行基本对比，仅能记忆零散的知识内容。"
+                },
+                {
+                    "score": 2,
+                    "label": "初步分析",
+                    "description": "能够识别部分知识点的区别或课程模块，但无法清晰解释其原因、联系及适用条件。"
+                },
+                {
+                    "score": 3,
+                    "label": "基本分析",
+                    "description": "能够进行基本知识点对比，介绍课程思维导图，并解释主要知识模块之间的关系。"
+                },
+                {
+                    "score": 4,
+                    "label": "良好分析",
+                    "description": "能够独立分析知识点之间的区别、联系及适用条件，清晰介绍课程知识结构，并回答综合性问题。"
+                },
+                {
+                    "score": 5,
+                    "label": "深入分析",
+                    "description": "能够灵活整合多个知识点，解释课程内部逻辑，完成深入对比、综合分析及知识迁移。"
+                }
+            ]
+        },
+        {
+            "field": "interaction",
+            "name": "与老师互动情况",
+            "name_en": "Interaction",
+            "company_label": "与老师的互动情况",
+            "description": "评价学生在辅导过程中参与讨论、回答问题、主动提问及接受指导的情况。",
+            "assessment_method": "manual",
+            "allowed_scores": [4, 5],
+            "weight": 5,
+            "criteria": [
+                {
+                    "score": 4,
+                    "label": "正常互动",
+                    "description": "能够正常配合老师完成辅导，回答问题并接受老师的指导。"
+                },
+                {
+                    "score": 5,
+                    "label": "积极互动",
+                    "description": "积极参与讨论，主动提问及反馈问题，能够与老师开展有效的双向交流。"
+                }
+            ]
+        },
+        {
+            "field": "attentiveness",
+            "name": "认真听讲程度",
+            "name_en": "Attentiveness",
+            "company_label": "认真听讲程度",
+            "description": "评价学生在辅导过程中的专注程度、学习态度及对教学内容的跟进情况。",
+            "assessment_method": "manual",
+            "allowed_scores": [4, 5],
+            "weight": 5,
+            "criteria": [
+                {
+                    "score": 4,
+                    "label": "认真听讲",
+                    "description": "能够认真听讲，基本跟随辅导节奏，并完成老师提出的学习要求。"
+                },
+                {
+                    "score": 5,
+                    "label": "高度专注",
+                    "description": "能够持续保持专注，主动记录重点，积极理解教学内容，并及时反馈老师的指导内容。"
+                }
+            ]
+        }
+    ],
+    "knowledge_scoring": {
+        "enabled": true,
+        "source": "knowledge_assessments",
+        "score_field": "knowledge_score",
+        "scope": "current_session",
+        "group_by": [
+            "course_no",
+            "course_id",
+            "topic",
+            "knowledge_point"
+        ],
+        "duplicate_strategy": "latest_assessment",
+        "aggregation": "arithmetic_mean",
+        "minimum_sample_count": 1,
+        "rounding": "half_up",
+        "exclude_unassessed": true,
+        "empty_result": null,
+        "allow_manual_override": true,
+        "require_override_reason": true
+    },
+    "language_scoring": {
+        "assessment_language": "student_target_language",
+        "supported_languages": ["en", "de"],
+        "require_actual_language_performance": false,
+        "allow_score_without_observation": true
+    },
+    "overall_scoring": {
+        "enabled": true,
+        "method": "weighted_normalized_sum",
+        "maximum_score": 100,
+        "rounding": "half_up",
+        "require_all_dimensions": true,
+        "allow_manual_override": true,
+        "require_override_reason": true,
+        "require_teacher_confirmation": true
+    },
+    "completion_rules": {
+        "require_all_scores": true,
+        "require_overall_score": true,
+        "require_recommendations": true,
+        "require_phase_evaluation": true,
+        "require_incomplete_phase_comment": true
+    }
+}

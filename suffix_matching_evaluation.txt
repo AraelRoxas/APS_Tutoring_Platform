@@ -1,0 +1,379 @@
+﻿[LOADED] HQ000167 | ANAS | 计算机科学与技术 | in_progress
+[LOADED] BR000020 | 丁子航 | 保密管理 | in_progress
+[LOADED] HQ000225 | 于博帆 | 软件工程 | in_progress
+[LOADED] HQ000168 | 仇洋 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000169 | 何伯霖 | 未记录 | in_progress
+[LOADED] HQ000170 | 何倩蕾 | 自动化 | in_progress
+[LOADED] HQ000171 | 何嘉琪 | 未记录 | in_progress
+[LOADED] HQ000226 | 何姝娴 | 计算机科学与技术 | in_progress
+[LOADED] HQ000227 | 何静晨 | 计算机科学 | in_progress
+[LOADED] HQ000172 | 侯奇声 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000173 | 俞璐 | 电子信息工程 | in_progress
+[LOADED] BR000001 | 凌景行 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000228 | 刘坤峰 | 未记录 | in_progress
+[LOADED] HQ000174 | 刘子灵 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000175 | 刘懿君 | 计算机科学与技术 | in_progress
+[LOADED] HQ000176 | 刘毅恒 | 自动化 | in_progress
+[LOADED] HQ000177 | 刘琛 | 通信工程 | in_progress
+[LOADED] HQ000229 | 刘瑞 | 未记录 | in_progress
+[LOADED] HQ000230 | 刘赈 | 电子信息 | in_progress
+[LOADED] BR000002 | 刘长耿 | 计算机 | in_progress
+[LOADED] HQ000231 | 华暄 | 未记录 | in_progress
+[LOADED] BR000003 | 原东东 | 信息与计算机科学 | in_progress
+[LOADED] HQ000232 | 吴楚晗 | 光电 | in_progress
+[LOADED] HQ000178 | 周中易 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000233 | 周可毅 | 智能科学与技术 | in_progress
+[LOADED] HQ000234 | 唐翌焱 | 电子信息工程 | in_progress
+[LOADED] HQ000235 | 夏孜卓 | 信息安全 | in_progress
+[LOADED] HQ000236 | 姜雨辰 | 数据科学与大数据技术 | in_progress
+[LOADED] HQ000179 | 孙子健 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000180 | 孙祯昊 | 自动化 | in_progress
+[LOADED] HQ000181 | 孟丝雨 | 电子信息工程 | in_progress
+[LOADED] HQ000182 | 宁天堡 | 通信工程 | in_progress
+[LOADED] HQ000183 | 宋才语 | 未记录 | in_progress
+[LOADED] BR000004 | 尹律 | 通信工程 | in_progress
+[LOADED] HQ000184 | 尹译曼 | 自动化 | in_progress
+[LOADED] BR000005 | 崔文俊 | 自动化 | in_progress
+[LOADED] HQ000185 | 常宇轩 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000186 | 庄涛宇 | 计算机科学与技术 | in_progress
+[LOADED] HQ000187 | 张家赫 | 电子科学与技术 | in_progress
+[LOADED] HQ000237 | 张成 | 电子与计算机工程 | in_progress
+[LOADED] HQ000188 | 张焱柯 | 信息安全 | in_progress
+[LOADED] HQ000238 | 张舒然 | 光电信息科学与工程 | in_progress
+[LOADED] BR000021 | 彭华 | 自动化 | in_progress
+[LOADED] HQ000189 | 彭煦琛 | 计算机科学与技术 | in_progress
+[LOADED] HQ000190 | 徐家兴 | 自动化 | in_progress
+[LOADED] HQ000191 | 徐晨斐 | 自动化 | in_progress
+[LOADED] HQ000192 | 徐爽 | 自动化 | in_progress
+[LOADED] BR000022 | 文潇淼 | 未记录 | in_progress
+[LOADED] HQ000239 | 朱唐澔 | 电气自动化 | in_progress
+[LOADED] BR000006 | 朱子萌 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000240 | 朱晨宇 | 自动化 | in_progress
+[LOADED] HQ000193 | 李嘉哲 | 测控技术与仪器 | in_progress
+[LOADED] HQ000194 | 李嘉政 | 测控技术与仪器 | in_progress
+[LOADED] HQ000195 | 李宇欣 | 数据科学与大数据技术 | in_progress
+[LOADED] HQ000196 | 李思睿 | 电信工程及管理 | in_progress
+[LOADED] HQ000197 | 李悦琳 | 未记录 | in_progress
+[LOADED] BR000023 | 李慕远 | 软件工程 | in_progress
+[LOADED] HQ000241 | 李文豪 | 信息管理与信息系统 | in_progress
+[LOADED] HQ000198 | 李星锐 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000242 | 李诺 | 自动化 | in_progress
+[LOADED] HQ000243 | 李陶然 | 自动化 | in_progress
+[LOADED] BR000024 | 杨力骏 | 通信工程 | in_progress
+[LOADED] HQ000199 | 杨勖 | 通信工程 | in_progress
+[LOADED] HQ000200 | 杨孝添 | 自动化 | in_progress
+[LOADED] HQ000244 | 杨贺淳 | 人工智能 | in_progress
+[LOADED] HQ000245 | 樊盛 | 未记录 | in_progress
+[LOADED] HQ000201 | 毛晨阳 | 信息管理与信息系统 | in_progress
+[LOADED] HQ000202 | 游闲闲 | 信息与计算科学 | in_progress
+[LOADED] BR000007 | 潘威熹 | 未记录 | in_progress
+[LOADED] HQ000246 | 王文波 | 计算机科学 | in_progress
+[LOADED] HQ000203 | 王泓博 | 未记录 | in_progress
+[LOADED] HQ000247 | 王泓博 | 微电子 | in_progress
+[LOADED] BR000008 | 王翰文 | 未记录 | in_progress
+[LOADED] HQ000204 | 甄含章 | 集成电路设计与集成系统 | in_progress
+[LOADED] HQ000248 | 田丰溢 | 智能感知工程 | in_progress
+[LOADED] HQ000205 | 田锦豪 | 自动化--传感 | in_progress
+[LOADED] HQ000206 | 翁颂然 | 光电信息科学与工程 | in_progress
+[LOADED] HQ000249 | 耿凡惟 | 微电子科学与工程 | in_progress
+[LOADED] HQ000207 | 肖广森 | 电子信息工程 | in_progress
+[LOADED] HQ000250 | 胡悦 | 电子信息工程 | in_progress
+[LOADED] HQ000251 | 胡炜佳 | 未记录 | in_progress
+[LOADED] HQ000208 | 艾格冰 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000209 | 苏治昊 | 自动化 | in_progress
+[LOADED] HQ000252 | 苗冲 | 物联网工程 | in_progress
+[LOADED] BR000025 | 蒋茗浠 | 计算机科学 | in_progress
+[LOADED] HQ000210 | 蒲梦古 | 通信工程 | in_progress
+[LOADED] HQ000211 | 蔡培峰 | 电子信息科学与技术 | in_progress
+[LOADED] BR000009 | 蔡耀霆 | 经济与计算机科学 | in_progress
+[LOADED] BR000010 | 谢嘉欣 | 电气工程及其自动化 | in_progress
+[LOADED] BR000026 | 谢锦坤 | 人工智能 | in_progress
+[LOADED] HQ000212 | 费藩 | 计算机科学与技术 | in_progress
+[LOADED] BR000011 | 赵一澍 | 自动化 | in_progress
+[LOADED] BR000012 | 赵崇熹 | 未记录 | in_progress
+[LOADED] HQ000213 | 赵有康 | 光源与照明 | in_progress
+[LOADED] HQ000253 | 赵航 | 电气工程及其自动化 | in_progress
+[LOADED] HQ000254 | 赵越 | 人工智能 | in_progress
+[LOADED] HQ000214 | 邱众 | 信息与计算科学 | in_progress
+[LOADED] HQ000215 | 邹存政 | 计算机科学与技术 | in_progress
+[LOADED] HQ000255 | 郑盛元 | 光电信息科学与工程 | in_progress
+[LOADED] BR000013 | 郭俊林 | 数据科学与大数据技术 | in_progress
+[LOADED] HQ000216 | 金辉 | 未记录 | in_progress
+[LOADED] HQ000217 | 闫嘉桐 | 电子信息工程 | in_progress
+[LOADED] HQ000218 | 陈之昂 | 测控技术与仪器 | in_progress
+[LOADED] HQ000256 | 陈冠宏 | 自动化 | in_progress
+[LOADED] BR000014 | 陈则宇 | 软件工程 | in_progress
+[LOADED] BR000015 | 陈子祺 | 信息工程 | in_progress
+[LOADED] HQ000219 | 陈洪宇 | 光源与照明 | in_progress
+[LOADED] HQ000220 | 陈浥尘 | 信息管理与信息系统 | in_progress
+[LOADED] BR000016 | 陈绍华 | 计算机科学与技术 | in_progress
+[LOADED] HQ000221 | 陶雨诗 | 软件工程 | in_progress
+[LOADED] BR000027 | 马姝娴 | 自动化 | in_progress
+[LOADED] HQ000257 | 马英杰 | 人工智能 | in_progress
+[LOADED] HQ000222 | 高博洋 | 软件工程 | in_progress
+[LOADED] HQ000258 | 魏之策 | 电子信息工程 | in_progress
+[LOADED] HQ000223 | 魏佳烨 | 未记录 | in_progress
+[LOADED] HQ000259 | 魏博文 | 光电 | in_progress
+[LOADED] HQ000260 | 魏科 | 网络工程 | in_progress
+[LOADED] HQ000261 | 魏钰耀 | 未记录 | in_progress
+[LOADED] BR000028 | 麦子亨 | 通信工程 | in_progress
+[LOADED] BR000017 | 麦文谦 | 机器人工程 | in_progress
+[LOADED] HQ000224 | 黄乾恩 | 软件工程 | in_progress
+[LOADED] BR000029 | 黄天玥 | 自动化 | in_progress
+[LOADED] BR000018 | 黄诏彤 | 测控技术与仪器 | in_progress
+[LOADED] BR000019 | 黎梓燊 | 智能科学与技术 | in_progress
+[LOADED] HQ000001 | 万岩 | 电气工程及其自动化 | completed
+[LOADED] HQ000002 | 万隆 | 计算机科学与技术 | completed
+[LOADED] HQ000003 | 任宇 | 电子科学与技术 | completed
+[LOADED] HQ000004 | 何布雨 | 自动化 | completed
+[LOADED] HQ000005 | 何紫萍 | 未记录 | completed
+[LOADED] HQ000006 | 俞添承 | 光电信息科学与工程 | completed
+[LOADED] HQ000007 | 候志宇 | 计算机科学与技术 | completed
+[LOADED] HQ000008 | 傅雪桐 | 智能科学与技术 | completed
+[LOADED] HQ000009 | 刘严迪 | 计算机 | completed
+[LOADED] HQ000010 | 刘奚尧 | 测控技术与仪器 | completed
+[LOADED] HQ000011 | 刘子嘉 | 软件工程 | completed
+[LOADED] HQ000012 | 刘岩松 | 软件工程 | completed
+[LOADED] HQ000013 | 刘峻江 | 电气工程及其自动化 | completed
+[LOADED] HQ000014 | 刘常静子 | 未记录 | completed
+[LOADED] HQ000015 | 刘怀扬 | 自动化 | completed
+[LOADED] HQ000016 | 刘易寒 | 人工智能 | completed
+[LOADED] HQ000017 | 刘昕宇 | 电子信息科学与技术 | completed
+[LOADED] HQ000018 | 刘晋显 | 自动化 | completed
+[LOADED] HQ000019 | 刘波涛 | 电气工程及其自动化 | completed
+[LOADED] HQ000020 | 刘紫瑶 | 未记录 | completed
+[LOADED] HQ000021 | 刘颖 | 未记录 | completed
+[LOADED] HQ000022 | 卫俊杰 | 软件工程 | completed
+[LOADED] HQ000023 | 史恩瑞 | 通信工程 | completed
+[LOADED] HQ000024 | 叶尔哈孜 | 人工智能 | completed
+[LOADED] HQ000025 | 吕天戈 | 数据科学与大数据技术 | completed
+[LOADED] HQ000026 | 吕文杰 | 计算机科学与技术 | completed
+[LOADED] HQ000027 | 吴林曦 | 集成电路设计与集成系统 | completed
+[LOADED] HQ000028 | 吴梦倩 | 计算机科学与技术 | completed
+[LOADED] HQ000029 | 吴环 | 未记录 | completed
+[LOADED] HQ000030 | 周佳琪 | 电子技术 | completed
+[LOADED] HQ000031 | 周戈骏 | 轨道交通信号与控制 | completed
+[LOADED] HQ000032 | 周承昊 | 电子信息工程 | completed
+[LOADED] HQ000033 | 周承涛 | 信息管理与信息系统 | completed
+[LOADED] HQ000034 | 唐汉 | 电气工程及其自动化 | completed
+[LOADED] HQ000035 | 唐海阔 | 未记录 | completed
+[LOADED] HQ000036 | 夏渝杭 | 未记录 | completed
+[LOADED] HQ000037 | 夏逸扬 | 通信工程 | completed
+[LOADED] HQ000038 | 姜佳辰 | 数据科学与大数据技术 | completed
+[LOADED] HQ000039 | 孔严 | 未记录 | completed
+[LOADED] HQ000040 | 孙月明 | 计算机科学与技术 | completed
+[LOADED] HQ000041 | 孟煜昊 | 自动化 | completed
+[LOADED] HQ000042 | 季节 | 电子信息工程 | completed
+[LOADED] HQ000043 | 安邦 | 信息与计算科学 | completed
+[LOADED] HQ000044 | 尹煦淞 | 空间信息与数字技术 | completed
+[LOADED] HQ000045 | 岳圣凯 | 电气工程及其自动化 | completed
+[LOADED] HQ000046 | 崔进 | 自动化 | completed
+[LOADED] HQ000047 | 嵇琮凯 | 未记录 | completed
+[LOADED] HQ000048 | 左安阳 | 测控技术与仪器 | completed
+[LOADED] HQ000049 | 廖如璐 | 未记录 | completed
+[LOADED] HQ000050 | 廖若辰 | 测控技术与仪器 | completed
+[LOADED] HQ000051 | 张凌宵 | 电子信息工程 | completed
+[LOADED] HQ000052 | 张天宇 | 网络工程 | completed
+[LOADED] HQ000053 | 张帅 | 自动化 | completed
+[LOADED] HQ000054 | 张恩宁 | 信息安全 | completed
+[LOADED] HQ000055 | 张懿 | 未记录 | completed
+[LOADED] HQ000056 | 张明俊 | 电气工程及其自动化 | completed
+[LOADED] HQ000057 | 张沈阳 | 电子信息工程 | completed
+[LOADED] HQ000058 | 张泰 | 自动化 | completed
+[LOADED] HQ000059 | 张泽轩 | 微电子科学与工程 | completed
+[LOADED] HQ000060 | 张浩文 | 电气工程及其自动化 | completed
+[LOADED] HQ000061 | 张琛 | 计算机科学与技术 | completed
+[LOADED] HQ000062 | 张秀东 | 电气工程及其自动化 | completed
+[LOADED] HQ000063 | 张翔睿 | 物联网 | completed
+[LOADED] HQ000064 | 张裘超 | 未记录 | completed
+[LOADED] HQ000065 | 彭荣耀 | 自动化 | completed
+[LOADED] HQ000066 | 敬鸿骋 | 机器人工程 | completed
+[LOADED] HQ000067 | 方启迪 | 未记录 | completed
+[LOADED] HQ000068 | 施泓杰 | 计算机科学与技术 | completed
+[LOADED] HQ000069 | 施萌玫 | 通信工程 | completed
+[LOADED] HQ000070 | 曹家浩 | 移动互联网 | completed
+[LOADED] HQ000071 | 曹寅鹏 | 电气工程及其自动化 | completed
+[LOADED] HQ000072 | 朱昱康 | 电子科学与技术 | completed
+[LOADED] HQ000073 | 李予希 | 电气工程及其自动化专业 | completed
+[LOADED] HQ000074 | 李俊翱 | 软件工程 | completed
+[LOADED] HQ000075 | 李其衡 | 自动化 | completed
+[LOADED] HQ000076 | 李卓群 | 自动化 | completed
+[LOADED] HQ000077 | 李子垚 | 未记录 | completed
+[LOADED] HQ000078 | 李庶铭 | 计算机科学与技术 | completed
+[LOADED] HQ000079 | 李昊泽 | 微电子科学与工程 | completed
+[LOADED] HQ000080 | 李汸阳 | 通信工程 | completed
+[LOADED] HQ000081 | 李洪滨 | 未记录 | completed
+[LOADED] HQ000082 | 杜嘉智 | 自动化 | completed
+[LOADED] HQ000083 | 杨嘉麟 | 电子信息科学与技术 | completed
+[LOADED] HQ000084 | 杨明政 | 软件工程 | completed
+[LOADED] HQ000085 | 杨赟 | 电气工程及其自动化 | completed
+[LOADED] HQ000086 | 杨起卓 | 通信工程 | completed
+[LOADED] HQ000087 | 柴振方 | 船舶电子电气工程 | completed
+[LOADED] HQ000088 | 梁宇锟 | 电气工程及其自动化 | completed
+[LOADED] HQ000089 | 梁祎 | 电子信息工程 | completed
+[LOADED] HQ000090 | 欧程远 | 自动化 | completed
+[LOADED] HQ000091 | 欧阳莹芳 | 光电 | completed
+[LOADED] HQ000092 | 江鹏展 | 通信工程 | completed
+[LOADED] HQ000093 | 汤昀暄 | 软件工程 | completed
+[LOADED] HQ000094 | 温斯博 | 光电信息科学与工程 | completed
+[LOADED] HQ000095 | 濮昕洋 | 电气工程及其自动化 | completed
+[LOADED] HQ000096 | 牛嘉洋 | 未记录 | completed
+[LOADED] HQ000097 | 牛自腾 | 自动化 | completed
+[LOADED] HQ000098 | 王予旸 | 自动化 | completed
+[LOADED] HQ000099 | 王子成 | 电气工程及其自动化 | completed
+[LOADED] HQ000100 | 王建强 | 计算机科学与技术 | completed
+[LOADED] HQ000101 | 王心乙 | 电子信息科学与技术 | completed
+[LOADED] HQ000102 | 王晨宇 | 软件工程 | completed
+[LOADED] HQ000103 | 王曦 | 自动化 | completed
+[LOADED] HQ000104 | 王梓默 | 自动化 | completed
+[LOADED] HQ000105 | 王澍康 | 未记录 | completed
+[LOADED] HQ000106 | 王石鑫 | 电气工程 | completed
+[LOADED] HQ000107 | 王虹宇 | 电子信息工程 | completed
+[LOADED] HQ000108 | 王逸骏 | 智能科学与技术 | completed
+[LOADED] HQ000109 | 由扬 | 大数据管理与应用 | completed
+[LOADED] HQ000110 | 白航源 | 电子信息工程 | completed
+[LOADED] HQ000111 | 程络络 | 光电信息科学与工程 | completed
+[LOADED] HQ000112 | 纪伊明 | 电气工程及自动化 | completed
+[LOADED] HQ000113 | 罗智豪 | 计算机 | completed
+[LOADED] HQ000114 | 肖子浩 | 未记录 | completed
+[LOADED] HQ000115 | 胡宇 | 软件工程专业 | completed
+[LOADED] HQ000116 | 胡致逸 | 电气工程及其自动化 | completed
+[LOADED] HQ000117 | 苏楚淏 | 物联网工程 | completed
+[LOADED] HQ000118 | 苏鹤然 | 电子信息科学与技术 | completed
+[LOADED] HQ000119 | 范成奥 | 电子信息工程 | completed
+[LOADED] HQ000120 | 董雨薇 | 自动化 | completed
+[LOADED] HQ000121 | 蒋一铭 | 未记录 | completed
+[LOADED] HQ000122 | 蒋溁阳 | 自动化 | completed
+[LOADED] HQ000123 | 蔡德睿 | 自动化 | completed
+[LOADED] HQ000124 | 蔡骏弘 | 人工智能 | completed
+[LOADED] HQ000125 | 袁肖灏泽 | 电气工程及其自动化 | completed
+[LOADED] HQ000126 | 许睿杰 | 电子信息工程 | completed
+[LOADED] HQ000127 | 谢东 | 智能科学与技术 | completed
+[LOADED] HQ000128 | 谢浩杭 | 电子信息工程 | completed
+[LOADED] HQ000129 | 谭久欣 | 机械电子工程 | completed
+[LOADED] HQ000130 | 谭铖 | 电气工程及其自动化 | completed
+[LOADED] HQ000131 | 赵丽劼 | 自动化 | completed
+[LOADED] HQ000132 | 赵子宁 | 通信工程 | completed
+[LOADED] HQ000133 | 赵文棋 | 物联网工程 | completed
+[LOADED] HQ000134 | 赵耕 | 信息与计算机科学 | completed
+[LOADED] HQ000135 | 邓乐婷 | 自动化 | completed
+[LOADED] HQ000136 | 邓子豪 | 未记录 | completed
+[LOADED] HQ000137 | 邓淙仁 | 电子科学与技术 | completed
+[LOADED] HQ000138 | 邢匡 | 电气工程及其自动化 | completed
+[LOADED] HQ000139 | 邢添添 | 轨道交通信号与控制 | completed
+[LOADED] HQ000140 | 邱玉成 | 新能源科学与工程 | completed
+[LOADED] HQ000141 | 邹颢越 | 计算机科学与技术 | completed
+[LOADED] HQ000142 | 郑雨翀 | 未记录 | completed
+[LOADED] HQ000143 | 郭佳奇 | 未记录 | completed
+[LOADED] HQ000144 | 郭国欢 | 软件工程 | completed
+[LOADED] HQ000145 | 金世绮 | 民航电子电气工程 | completed
+[LOADED] HQ000146 | 金志韬 | 计算机科学与技术 | completed
+[LOADED] HQ000147 | 金越瑾 | 物联网工程 | completed
+[LOADED] HQ000148 | 陈亚楠 | 软件工程 | completed
+[LOADED] HQ000149 | 陈怡然 | 光电信息 | completed
+[LOADED] HQ000150 | 陈旻实 | 计算机科学与技术 | completed
+[LOADED] HQ000151 | 陈正 | 未记录 | completed
+[LOADED] HQ000152 | 陈沐尧 | 未记录 | completed
+[LOADED] HQ000153 | 陈皓楠 | 计算机科学与技术 | completed
+[LOADED] HQ000154 | 陈睿麟 | 电子信息工程 | completed
+[LOADED] HQ000155 | 陈飞宇 | 电气工程及其自动化 | completed
+[LOADED] HQ000156 | 靳雪仪 | 建筑电气与自动化 | completed
+[LOADED] HQ000157 | 马睿哲 | 未记录 | completed
+[LOADED] HQ000158 | 黄佑鹏 | 自动化 | completed
+[LOADED] HQ000159 | 黄昊 | 自动化 | completed
+[LOADED] HQ000160 | 黄暠涵 | 信息安全 | completed
+[LOADED] HQ000161 | 黄河清 | 电气工程及其自动化 | completed
+[LOADED] HQ000162 | 黄炼榕 | 电气工程及其自动化 | completed
+[LOADED] HQ000163 | 黄琛焯 | 未记录 | completed
+[LOADED] HQ000164 | 黄相锦 | 未记录 | completed
+[LOADED] HQ000165 | 黄舜昱 | 测控技术与仪器 | completed
+[LOADED] HQ000166 | 黄裕棋 | 信息管理与信息系统 | completed
+[INFO] Total students loaded: 290
+[KNOWLEDGE BASE] 317 courses loaded.
+
+=== CORPUS ===
+total_students: 290
+students_with_transcript: 286
+total_records: 19667
+unique_course_names: 7912
+Knowledge base: 317
+Loading errors: 0
+Auto match configured: True
+Suffixes: ['与实际应用', '及其应用', '与应用', '及应用', '和应用']
+Evaluation uses default KB categories, not student-specific categories.
+
+=== BEFORE / AFTER / DELTA ===
+total_records: 19667 -> 19667 (+0)
+total_unique: 7912 -> 7912 (+0)
+matched_records: 8385 -> 8385 (+0)
+matched_unique: 1342 -> 1342 (+0)
+review_required_records: 1477 -> 1588 (+111)
+review_required_unique: 264 -> 299 (+35)
+unmatched_records: 9805 -> 9694 (-111)
+unmatched_unique: 6306 -> 6271 (-35)
+covered_records: 9862 -> 9973 (+111)
+covered_unique: 1606 -> 1641 (+35)
+conflict_records: 18 -> 18 (+0)
+conflict_unique: 11 -> 11 (+0)
+automatic_matching_rate: 42.63% -> 42.63% (+0.00 pp)
+unique_automatic_matching_rate: 16.96% -> 16.96% (+0.00 pp)
+coverage_rate: 50.14% -> 50.71% (+0.56 pp)
+unique_coverage_rate: 20.30% -> 20.74% (+0.44 pp)
+
+=== IMPACT SUMMARY (categories may overlap) ===
+newly_covered: {'records': 111, 'unique': 35}
+lost_coverage: {'records': 0, 'unique': 0}
+new_automatic_matches: {'records': 0, 'unique': 0}
+lost_automatic_matches: {'records': 0, 'unique': 0}
+new_conflicts: {'records': 0, 'unique': 0}
+resolved_conflicts: {'records': 0, 'unique': 0}
+target_changed: {'records': 111, 'unique': 35}
+rule_hits_changed: {'records': 0, 'unique': 0}
+Changed names: 35; records: 111
+
+=== SUFFIX MATCH DETAILS (manual audit required) ===
+
+matched: 0 names / 0 records
+
+review_required: 35 names / 111 records
+1. 单片机原理及应用 | frequency=25 | ID=None | target=None | candidates=['单片机'] | warnings=['target_course_not_confirmed_theoretical']
+2. 单片机原理与应用 | frequency=17 | ID=None | target=None | candidates=['单片机'] | warnings=['target_course_not_confirmed_theoretical']
+3. 数据库原理及应用 | frequency=11 | ID=None | target=None | candidates=['数据库'] | warnings=['target_course_not_confirmed_theoretical']
+4. 微机原理及应用 | frequency=8 | ID=None | target=None | candidates=['微机原理'] | warnings=['target_course_not_confirmed_theoretical']
+5. 数据库原理与应用 | frequency=8 | ID=None | target=None | candidates=['数据库'] | warnings=['target_course_not_confirmed_theoretical']
+6. 微机原理与应用 | frequency=5 | ID=None | target=None | candidates=['微机原理'] | warnings=['target_course_not_confirmed_theoretical']
+7. 传感器技术及应用 | frequency=2 | ID=None | target=None | candidates=['传感器技术'] | warnings=['target_course_not_confirmed_theoretical']
+8. 大数据技术与应用 | frequency=2 | ID=None | target=None | candidates=['大数据技术'] | warnings=['target_course_not_confirmed_theoretical']
+9. 嵌入式系统与应用 | frequency=2 | ID=None | target=None | candidates=['嵌入式系统'] | warnings=['target_course_not_confirmed_theoretical']
+10. 嵌入式系统及应用 | frequency=2 | ID=None | target=None | candidates=['嵌入式系统'] | warnings=['target_course_not_confirmed_theoretical']
+11. 数据库系统原理及应用 | frequency=2 | ID=None | target=None | candidates=['数据库'] | warnings=['target_course_not_confirmed_theoretical']
+12. 物联网技术与应用 | frequency=2 | ID=None | target=None | candidates=['物联网技术'] | warnings=['target_course_not_confirmed_theoretical']
+13. 离散数学及应用 | frequency=2 | ID=None | target=None | candidates=['离散数学'] | warnings=['target_course_not_confirmed_theoretical']
+14. 计算机网络及应用 | frequency=2 | ID=None | target=None | candidates=['计算机网络'] | warnings=['target_course_not_confirmed_theoretical']
+15. C语言程序设计及应用 | frequency=1 | ID=None | target=None | candidates=['C语言'] | warnings=['target_course_not_confirmed_theoretical']
+16. JAVA程序设计与应用 | frequency=1 | ID=None | target=None | candidates=['java编程'] | warnings=['target_course_not_confirmed_theoretical']
+17. JAVA程序设计及应用 | frequency=1 | ID=None | target=None | candidates=['java编程'] | warnings=['target_course_not_confirmed_theoretical']
+18. Linux操作系统与应用 | frequency=1 | ID=None | target=None | candidates=['Linux操作系统'] | warnings=['target_course_not_confirmed_theoretical']
+19. MATLAB及其应用 | frequency=1 | ID=None | target=None | candidates=['Matlab'] | warnings=['target_course_not_confirmed_theoretical']
+20. MATLAB及应用 | frequency=1 | ID=None | target=None | candidates=['Matlab'] | warnings=['target_course_not_confirmed_theoretical']
+21. 人工智能及其应用 | frequency=1 | ID=None | target=None | candidates=['人工智能'] | warnings=['target_course_not_confirmed_theoretical']
+22. 人机交互技术及应用 | frequency=1 | ID=None | target=None | candidates=['人机交互技术'] | warnings=['target_course_not_confirmed_theoretical']
+23. 传感器技术与应用 | frequency=1 | ID=None | target=None | candidates=['传感器技术'] | warnings=['target_course_not_confirmed_theoretical']
+24. 单片机原理及其应用 | frequency=1 | ID=None | target=None | candidates=['单片机'] | warnings=['target_course_not_confirmed_theoretical']
+25. 变频器及其应用 | frequency=1 | ID=None | target=None | candidates=['变频器'] | warnings=['target_course_not_confirmed_theoretical']
+26. 嵌入式系统及其应用 | frequency=1 | ID=None | target=None | candidates=['嵌入式系统'] | warnings=['target_course_not_confirmed_theoretical']
+27. 操作系统原理及应用 | frequency=1 | ID=None | target=None | candidates=['操作系统'] | warnings=['target_course_not_confirmed_theoretical']
+28. 数字图像处理与应用 | frequency=1 | ID=None | target=None | candidates=['数字图像采集与处理'] | warnings=['target_course_not_confirmed_theoretical']
+29. 数据挖掘及应用 | frequency=1 | ID=None | target=None | candidates=['数据挖掘'] | warnings=['target_course_not_confirmed_theoretical']
+30. 数据结构及其应用 | frequency=1 | ID=None | target=None | candidates=['数据结构'] | warnings=['target_course_not_confirmed_theoretical']
+31. 机器学习及其应用 | frequency=1 | ID=None | target=None | candidates=['机器学习与深度学习'] | warnings=['target_course_not_confirmed_theoretical']
+32. 物联网及应用 | frequency=1 | ID=None | target=None | candidates=['物联网技术'] | warnings=['target_course_not_confirmed_theoretical']
+33. 电路原理与应用 | frequency=1 | ID=None | target=None | candidates=['电路分析'] | warnings=['target_course_not_confirmed_theoretical']
+34. 线性代数及应用 | frequency=1 | ID=None | target=None | candidates=['线性代数'] | warnings=['target_course_not_confirmed_theoretical']
+35. 计算机网络与应用 | frequency=1 | ID=None | target=None | candidates=['计算机网络'] | warnings=['target_course_not_confirmed_theoretical']
+
+=== REGRESSION CHECK ===
+Unexpected changes: 0
+PASS
+Coverage is not accuracy. All new automatic matches require manual audit.
+No application data or configuration written.

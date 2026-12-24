@@ -143,8 +143,21 @@ def load_course(course_id: str) -> dict:
 
         course = json.load(file)
 
-    # Backward compatibility for legacy course records
+    if not isinstance(course, dict):
+        raise ValueError(
+            "Invalid course object."
+        )
+
+    # Backward compatibility
     course.setdefault("major_categories", {})
+
+    # Remove obsolete alias field
+    if course.get("verified_aliases"):
+        raise ValueError(
+            f"Unexpected verified aliases: {course_id}"
+        )
+
+    course.pop("verified_aliases", None)
 
     validate_course(course)
 
@@ -334,6 +347,16 @@ def save_course(course: dict) -> dict:
     with COURSE_LOCK:
 
         validate_course(course)
+
+        # Remove obsolete alias field
+        if course.get("verified_aliases"):
+            raise ValueError(
+                "Unexpected verified aliases."
+            )
+
+        course = course.copy()
+
+        course.pop("verified_aliases", None)
 
         course_path = get_course_path(
             course["course_id"]

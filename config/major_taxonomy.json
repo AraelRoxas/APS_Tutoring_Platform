@@ -1,0 +1,272 @@
+{
+    "schema_version": "1.0",
+    "major_families": [
+        {
+            "family_id": "MF001",
+            "name_cn": "电气工程",
+            "name_en": "Electrical Engineering",
+            "name_de": "Elektrotechnik",
+            "majors": [
+                "电气工程",
+                "电气工程及其自动化",
+                "自动化",
+                "通信工程",
+                "电子信息工程",
+                "电子科学与技术",
+                "微电子科学与工程",
+                "集成电路设计与集成系统",
+                "光电信息科学与工程",
+                "测控技术与仪器",
+                "电信工程及管理",
+                "智能电网信息工程",
+                "信息管理与信息系统",
+                "电子信息科学与技术",
+                "光电",
+                "光源与照明",
+                "轨道交通信号与控制",
+                "光电信息",
+                "船舶电子电气工程",
+                "自动化--传感",
+                "电气自动化",
+                "微电子",
+                "智能感知工程",
+                "建筑电气与自动化",
+                "物联网",
+                "电子与计算机工程",
+                "民航电子电气工程",
+                "电子技术",
+                "电气工程及其自动化专业",
+                "电气工程及自动化",
+                "电子信息",
+                "信息工程"
+            ]
+        },
+        {
+            "family_id": "MF002",
+            "name_cn": "计算机科学",
+            "name_en": "Computer Science",
+            "name_de": "Informatik",
+            "majors": [
+                "计算机科学与技术",
+                "计算机科学",
+                "软件工程",
+                "人工智能",
+                "智能科学与技术",
+                "数据科学与大数据技术",
+                "网络工程",
+                "信息安全",
+                "网络空间安全",
+                "物联网工程",
+                "数字媒体技术",
+                "计算机",
+                "信息与计算机科学",
+                "软件工程专业",
+                "大数据管理与应用",
+                "经济与计算机科学",
+                "移动互联网",
+                "保密管理",
+                "空间信息与数字技术"
+            ]
+        },
+        {
+            "family_id": "MF003",
+            "name_cn": "机械工程",
+            "name_en": "Mechanical Engineering",
+            "name_de": "Maschinenbau",
+            "majors": [
+                "机械工程",
+                "机械设计制造及其自动化",
+                "机械电子工程",
+                "工业设计",
+                "过程装备与控制工程",
+                "机器人工程",
+                "智能制造工程"
+            ]
+        },
+        {
+            "family_id": "MF004",
+            "name_cn": "车辆工程",
+            "name_en": "Automotive Engineering",
+            "name_de": "Fahrzeugtechnik",
+            "majors": [
+                "车辆工程",
+                "汽车服务工程",
+                "新能源汽车工程",
+                "智能车辆工程"
+            ]
+        },
+        {
+            "family_id": "MF005",
+            "name_cn": "土木工程",
+            "name_en": "Civil Engineering",
+            "name_de": "Bauingenieurwesen",
+            "majors": [
+                "土木工程",
+                "道路桥梁与渡河工程",
+                "城市地下空间工程",
+                "建筑环境与能源应用工程",
+                "给排水科学与工程"
+            ]
+        },
+        {
+            "family_id": "MF006",
+            "name_cn": "材料科学与工程",
+            "name_en": "Materials Science and Engineering",
+            "name_de": "Materialwissenschaft und Werkstofftechnik",
+            "majors": [
+                "材料科学与工程",
+                "材料物理",
+                "材料化学",
+                "金属材料工程",
+                "无机非金属材料工程",
+                "高分子材料与工程",
+                "复合材料与工程"
+            ]
+        },
+        {
+            "family_id": "MF007",
+            "name_cn": "化学工程",
+            "name_en": "Chemical Engineering",
+            "name_de": "Chemieingenieurwesen",
+            "majors": [
+                "化学工程与工艺",
+                "化学工程",
+                "制药工程",
+                "能源化学工程",
+                "精细化工"
+            ]
+        },
+        {
+            "family_id": "MF008",
+            "name_cn": "能源工程",
+            "name_en": "Energy Engineering",
+            "name_de": "Energietechnik",
+            "majors": [
+                "能源与动力工程",
+                "新能源科学与工程",
+                "储能科学与工程",
+                "能源与环境系统工程"
+            ]
+        },
+        {
+            "family_id": "MF009",
+            "name_cn": "环境工程",
+            "name_en": "Environmental Engineering",
+            "name_de": "Umweltingenieurwesen",
+            "majors": [
+                "环境工程",
+                "环境科学",
+                "环境科学与工程",
+                "资源环境科学"
+            ]
+        },
+        {
+            "family_id": "MF010",
+            "name_cn": "数学",
+            "name_en": "Mathematics",
+            "name_de": "Mathematik",
+            "majors": [
+                "数学与应用数学",
+                "信息与计算科学",
+                "统计学",
+                "应用统计学"
+            ]
+        },
+        {
+            "family_id": "MF011",
+            "name_cn": "物理学",
+            "name_en": "Physics",
+            "name_de": "Physik",
+            "majors": [
+                "物理学",
+                "应用物理学",
+                "核物理"
+            ]
+        },
+        {
+            "family_id": "MF012",
+            "name_cn": "化学",
+            "name_en": "Chemistry",
+            "name_de": "Chemie",
+            "majors": [
+                "化学",
+                "应用化学",
+                "化学生物学"
+            ]
+        },
+        {
+            "family_id": "MF013",
+            "name_cn": "生物科学",
+            "name_en": "Life Sciences",
+            "name_de": "Biowissenschaften",
+            "majors": [
+                "生物科学",
+                "生物技术",
+                "生物工程",
+                "生物信息学",
+                "生态学"
+            ]
+        },
+        {
+            "family_id": "MF014",
+            "name_cn": "经济学",
+            "name_en": "Economics",
+            "name_de": "Volkswirtschaftslehre",
+            "majors": [
+                "经济学",
+                "经济统计学",
+                "金融学",
+                "国际经济与贸易",
+                "财政学"
+            ]
+        },
+        {
+            "family_id": "MF015",
+            "name_cn": "工商管理",
+            "name_en": "Business Administration",
+            "name_de": "Betriebswirtschaftslehre",
+            "majors": [
+                "工商管理",
+                "市场营销",
+                "会计学",
+                "财务管理",
+                "人力资源管理",
+                "审计学"
+            ]
+        },
+        {
+            "family_id": "MF016",
+            "name_cn": "工业工程",
+            "name_en": "Industrial Engineering",
+            "name_de": "Wirtschaftsingenieurwesen",
+            "majors": [
+                "工业工程",
+                "工程管理",
+                "物流工程",
+                "质量管理工程"
+            ]
+        },
+        {
+            "family_id": "MF017",
+            "name_cn": "建筑学",
+            "name_en": "Architecture",
+            "name_de": "Architektur",
+            "majors": [
+                "建筑学",
+                "城乡规划",
+                "风景园林"
+            ]
+        },
+        {
+            "family_id": "MF018",
+            "name_cn": "生物医学工程",
+            "name_en": "Biomedical Engineering",
+            "name_de": "Medizintechnik",
+            "majors": [
+                "生物医学工程",
+                "医疗器械工程",
+                "智能医学工程"
+            ]
+        }
+    ]
+}

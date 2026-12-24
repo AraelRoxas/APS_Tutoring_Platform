@@ -79,33 +79,10 @@ def prepare_course_aliases(
         "aliases", []
     )
 
-    original_verified_aliases = course.get(
-        "verified_aliases", []
-    )
-
-    # Preserve aliases from both fields
     cleaned_aliases = clean_course_aliases(
         course_name,
-        original_aliases + original_verified_aliases
+        original_aliases
     )
-
-    verified_keys = {
-
-        generate_matching_key(alias)
-
-        for alias in original_verified_aliases
-    }
-
-    # Preserve existing verification status
-    cleaned_verified_aliases = [
-
-        alias
-
-        for alias in cleaned_aliases
-
-        if generate_matching_key(alias)
-        in verified_keys
-    ]
 
     return {
 
@@ -119,16 +96,8 @@ def prepare_course_aliases(
 
         "cleaned_aliases": cleaned_aliases,
 
-        "cleaned_verified_aliases": (
-            cleaned_verified_aliases
-        ),
-
         "is_changed": (
-
             original_aliases != cleaned_aliases
-
-            or original_verified_aliases
-            != cleaned_verified_aliases
         )
     }
 
@@ -160,15 +129,6 @@ def build_alias_index(
             course
         )
 
-        verified_keys = {
-
-            generate_matching_key(alias)
-
-            for alias in alias_data[
-                "cleaned_verified_aliases"
-            ]
-        }
-
         # Register canonical course name
         name_key = generate_matching_key(
             course_name
@@ -194,15 +154,6 @@ def build_alias_index(
                 alias
             )
 
-            match_type = (
-
-                "verified_alias"
-
-                if alias_key in verified_keys
-
-                else "alias"
-            )
-
             alias_index[alias_key][course_id] = {
 
                 "course_id": course_id,
@@ -211,7 +162,7 @@ def build_alias_index(
 
                 "matched_name": alias,
 
-                "match_type": match_type
+                "match_type": "alias"
             }
 
     # Convert the internal index into

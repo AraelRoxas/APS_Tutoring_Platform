@@ -1,0 +1,35 @@
+{
+    "schema_version": "1.0",
+    "general_elective": {
+        "course_id": "C000317",
+        "course_name": "其他公共选修课",
+        "course_name_en": "Other General Electives",
+        "exclude_from_commonality": true,
+        "exclude_from_ml_training": true,
+        "exclude_from_semantic_matching": true
+    },
+    "laboratory_course": {
+        "course_id": "C000010",
+        "course_name": "基础实验",
+        "course_name_en": "Basic Laboratory Course",
+        "exclude_from_commonality": true,
+        "exclude_from_ml_training": true,
+        "exclude_from_semantic_matching": true
+    },
+    "course_design": {
+        "course_id": "C000011",
+        "course_name": "课程设计",
+        "course_name_en": "Course Design",
+        "exclude_from_commonality": true,
+        "exclude_from_ml_training": true,
+        "exclude_from_semantic_matching": true
+    },
+    "internship_and_practice": {
+        "course_id": "C000012",
+        "course_name": "实习实践",
+        "course_name_en": "Internship and Practice",
+        "exclude_from_commonality": true,
+        "exclude_from_ml_training": true,
+        "exclude_from_semantic_matching": true
+    }
+}

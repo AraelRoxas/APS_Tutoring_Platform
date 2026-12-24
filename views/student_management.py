@@ -1,17 +1,26 @@
 
 import streamlit as st
 
+from repositories.student_repository import (
+    load_all_students
+)
+
 from services.student_service import (
     add_student,
     filter_students,
-    get_student_overview
+    get_student_overview,
+    sort_students_by_latest_date
 )
-from repositories.student_repository import load_all_students
-from services.student_service import sort_students_by_latest_date
 
-# ==========================================
-# Page Header
-# ==========================================
+from ui.components import (
+    render_page_header,
+    render_metric_cards,
+    render_section_header
+)
+
+from ui.labels import (
+    get_student_status_label
+)
 
 
 # ==========================================
@@ -25,9 +34,10 @@ title_col, refresh_col = st.columns(
 
 with title_col:
 
-    st.title("学生信息管理")
-
-    st.caption("Student Management")
+    render_page_header(
+        title="学生信息管理",
+        subtitle="Student Management"
+    )
 
 with refresh_col:
 
@@ -37,7 +47,9 @@ with refresh_col:
         width="stretch"
     ):
 
-        with st.spinner("正在重新加载学生档案..."):
+        with st.spinner(
+            "正在重新加载学生档案..."
+        ):
 
             st.session_state["students"] = (
                 load_all_students()
@@ -47,6 +59,7 @@ with refresh_col:
 
 st.divider()
 
+
 # ==========================================
 # Initialize Session State
 # ==========================================
@@ -54,12 +67,12 @@ st.divider()
 students = st.session_state["students"]
 
 if "student_preview" not in st.session_state:
+
     st.session_state["student_preview"] = None
 
 if "selected_student_id" not in st.session_state:
-    st.session_state["selected_student_id"] = None
 
-students = st.session_state["students"]
+    st.session_state["selected_student_id"] = None
 
 
 # ==========================================
@@ -72,38 +85,118 @@ message = st.session_state.pop(
 )
 
 if message:
+
     st.success(message)
 
+
+# ==========================================
+# Student Status Statistics
+# ==========================================
+
+student_statuses = [
+    "analysing",
+    "in_progress",
+    "completed"
+]
+
+status_counts = {
+    status: len(
+        filter_students(students, status)
+    )
+    for status in student_statuses
+}
+
+status_labels = {
+    status: (
+        f"{get_student_status_label(status)} "
+        f"({status_counts[status]})"
+    )
+    for status in student_statuses
+}
+
+
+# ==========================================
+# Student Overview Cards
+# ==========================================
+
+render_metric_cards(
+    [
+        {
+            "label": "学生总数",
+            "value": len(students)
+        },
+        {
+            "label": "待分析",
+            "value": status_counts["analysing"]
+        },
+        {
+            "label": "辅导中",
+            "value": status_counts["in_progress"]
+        },
+        {
+            "label": "已完成",
+            "value": status_counts["completed"]
+        }
+    ]
+)
 
 
 # ==========================================
 # Add Student
 # ==========================================
 
-with st.expander("新增学生", expanded=False):
+with st.expander(
+    "新增学生",
+    expanded=False,
+    icon=":material/person_add:"
+):
 
     with st.form(
         "student_input_form",
         clear_on_submit=True
     ):
 
-        name = st.text_input("学生姓名")
-
-        major = st.text_input("学生专业")
-
-        source = st.radio(
-            label="学生来源",
-            options=["headquarters", "branch"],
-            format_func=lambda value: {
-                "headquarters": "总部",
-                "branch": "分部"
-            }[value],
-            horizontal=True,
-            index=None
+        name_col, major_col, source_col = (
+            st.columns(
+                [2, 3, 2],
+                vertical_alignment="center"
+            )
         )
 
+        with name_col:
+
+            name = st.text_input(
+                "学生姓名",
+                placeholder="请输入学生姓名"
+            )
+
+        with major_col:
+
+            major = st.text_input(
+                "学生专业",
+                placeholder="请输入本科专业"
+            )
+
+        with source_col:
+
+            source = st.radio(
+                label="学生来源",
+                options=[
+                    "headquarters",
+                    "branch"
+                ],
+                format_func=lambda value: {
+                    "headquarters": "总部",
+                    "branch": "分部"
+                }[value],
+                horizontal=True,
+                index=None
+            )
+
         submitted = st.form_submit_button(
-            "创建学生档案"
+            "创建学生档案",
+            icon=":material/person_add:",
+            type="primary"
         )
 
     if submitted:
@@ -117,211 +210,231 @@ with st.expander("新增学生", expanded=False):
                 source=source
             )
 
-            # Store selected student
-            st.session_state["selected_student_id"] = (
-                student["student_id"]
-            )
+            st.session_state[
+                "selected_student_id"
+            ] = student["student_id"]
 
-            st.session_state["student_preview"] = student
+            st.session_state[
+                "student_preview"
+            ] = student
 
-            # Store success message
-            st.session_state["student_detail_message"] = (
+            st.session_state[
+                "student_detail_message"
+            ] = (
                 f"学生 {student['name']} "
-                f"({student['student_code']}) 创建成功。"
+                f"({student['student_code']}) "
+                f"创建成功。"
             )
 
-            # Navigate to student detail page
-            st.switch_page("views/student_detail.py")
+            st.switch_page(
+                "views/student_detail.py"
+            )
 
         except (ValueError, OSError) as error:
 
-            st.error(f"创建学生失败：{error}")
-
-
-
-# ==========================================
-# Student List Header
-# ==========================================
-
-st.divider()
-
-st.subheader("学生列表")
-
-st.write(f"当前学生总数：{len(students)}")
+            st.error(
+                f"创建学生失败：{error}"
+            )
 
 
 # ==========================================
-# Student Status Statistics
+# Student List Container
 # ==========================================
 
-analysing_count = len(
-    filter_students(students, "analysing")
-)
+with st.container(
+    border=True,
+    key="student_list_container"
+):
 
-in_progress_count = len(
-    filter_students(students, "in_progress")
-)
+    # ======================================
+    # Student List Header
+    # ======================================
 
-completed_count = len(
-    filter_students(students, "completed")
-)
+    list_title_col, list_count_col = (
+        st.columns(
+            [7, 3],
+            vertical_alignment="center"
+        )
+    )
 
-status_labels = {
-    "analysing": f"待分析 ({analysing_count})",
-    "in_progress": f"辅导中 ({in_progress_count})",
-    "completed": f"已完成 ({completed_count})"
-}
+    with list_title_col:
+
+        render_section_header(
+            "学生列表"
+        )
+
+    with list_count_col:
+
+        list_count_placeholder = st.empty()
 
 
-# ==========================================
-# Status Navigation and Search
-# ==========================================
+    # ======================================
+    # Status Navigation and Search
+    # ======================================
 
-nav_col, search_col = st.columns(
-    [7, 3],
-    vertical_alignment="center"
-)
+    nav_col, search_col = st.columns(
+        [7, 3],
+        vertical_alignment="center"
+    )
 
-with nav_col:
+    with nav_col:
 
-    selected_status = st.segmented_control(
-    label="辅导状态",
-    options=[
-        "analysing",
-        "in_progress",
-        "completed"
-    ],
-    format_func=lambda status: status_labels[status],
-    default="in_progress",
-    selection_mode="single",
-    label_visibility="collapsed",
-    key="student_status_filter"
-)
+        selected_status = st.segmented_control(
+            label="辅导状态",
+            options=student_statuses,
+            format_func=lambda status: (
+                status_labels[status]
+            ),
+            default="in_progress",
+            selection_mode="single",
+            label_visibility="collapsed",
+            key="student_status_filter"
+        )
 
-with search_col:
+    with search_col:
 
-    search_name = st.text_input(
-        label="搜索学生",
-        placeholder="搜索学生姓名",
-        label_visibility="collapsed",
-        key="student_name_search"
+        search_name = st.text_input(
+            label="搜索学生",
+            placeholder="搜索学生姓名",
+            label_visibility="collapsed",
+            key="student_name_search"
+        )
+
+
+    # ======================================
+    # Filter and Sort Students
+    # ======================================
+
+    filtered_students = filter_students(
+        students=students,
+        status=selected_status or "in_progress",
+        search_name=search_name
+    )
+
+    filtered_students = (
+        sort_students_by_latest_date(
+            filtered_students
+        )
+    )
+
+    list_count_placeholder.caption(
+        f"当前显示：{len(filtered_students)} 名学生"
     )
 
 
-# ==========================================
-# Filter Students
-# ==========================================
+    # ======================================
+    # Student List Layout
+    # ======================================
 
-filtered_students = filter_students(
-    students=students,
-    status=selected_status or "in_progress",
-    search_name=search_name
-)
-
-# Sort students by latest tutoring date
-filtered_students = sort_students_by_latest_date(
-    filtered_students
-)
-
-# ==========================================
-# Student List Layout
-# ==========================================
-
-column_widths = [
-    1.5,  # Student name
-    0.5,  # Empty spacing
-    3.0,  # Major
-    1.2,  # Tutoring count
-    1.8,  # Latest tutoring date
-    2.0   # Completed stage
-]
+    column_widths = [
+        1.6,  # Student name
+        3.0,  # Major
+        1.2,  # Tutoring count
+        1.8,  # Latest tutoring date
+        2.0   # Completed stage
+    ]
 
 
-# ==========================================
-# Student List Header
-# ==========================================
+    # ======================================
+    # Student List Column Headers
+    # ======================================
 
-header_cols = st.columns(column_widths)
+    header_cols = st.columns(
+        column_widths,
+        vertical_alignment="center"
+    )
 
-header_cols[0].markdown("**姓名**")
+    header_cols[0].markdown("**姓名**")
 
-header_cols[2].markdown("**专业**")
+    header_cols[1].markdown("**专业**")
 
-header_cols[3].markdown("**辅导次数**")
+    header_cols[2].markdown("**辅导次数**")
 
-header_cols[4].markdown("**最近辅导日期**")
+    header_cols[3].markdown(
+        "**最近辅导日期**"
+    )
 
-header_cols[5].markdown("**完成阶段**")
+    header_cols[4].markdown("**完成阶段**")
 
-st.divider()
+    st.divider()
 
 
-# ==========================================
-# Student List Rows
-# ==========================================
+    # ======================================
+    # Student List Rows
+    # ======================================
 
-if filtered_students:
+    if filtered_students:
 
-    for student in filtered_students:
+        for student in filtered_students:
 
-        overview = get_student_overview(student)
+            overview = get_student_overview(
+                student
+            )
 
-        cols = st.columns(
-            column_widths,
-            vertical_alignment="center"
+            cols = st.columns(
+                column_widths,
+                vertical_alignment="center"
+            )
+
+            # Student name and navigation
+
+            with cols[0]:
+
+                if st.button(
+                    label=overview["name"],
+                    key=(
+                        f"student_"
+                        f"{overview['student_id']}"
+                    ),
+                    width="content"
+                ):
+
+                    st.session_state[
+                        "selected_student_id"
+                    ] = overview["student_id"]
+
+                    st.switch_page(
+                        "views/student_detail.py"
+                    )
+
+
+            # Student major
+
+            with cols[1]:
+
+                st.write(
+                    overview["major"]
+                )
+
+
+            # Tutoring count
+
+            with cols[2]:
+
+                st.write(
+                    f"{overview['tutoring_count']} 次"
+                )
+
+
+            # Latest tutoring date
+
+            with cols[3]:
+
+                st.write(
+                    overview["latest_tutoring_date"]
+                )
+
+
+            # Completed stage
+
+            with cols[4]:
+
+                st.write(
+                    overview["completed_stage"]
+                )
+
+    else:
+
+        st.info(
+            "暂无符合条件的学生。"
         )
-
-        # Student name and navigation
-        with cols[0]:
-
-            if st.button(
-                label=overview["name"],
-                key=f"student_{overview['student_id']}",
-                width="content"
-            ):
-
-                st.session_state["selected_student_id"] = (
-                    overview["student_id"]
-                )
-
-                st.switch_page(
-                    "views/student_detail.py"
-                )
-
-        # cols[1] is reserved for spacing
-
-        # Student major
-        with cols[2]:
-
-            st.write(overview["major"])
-
-        # Tutoring count
-        with cols[3]:
-
-            st.write(
-                f"{overview['tutoring_count']} 次"
-            )
-
-        # Latest tutoring date
-        with cols[4]:
-
-            st.write(
-                overview["latest_tutoring_date"]
-            )
-
-        # Completed stage
-        with cols[5]:
-
-            st.write(
-                overview["completed_stage"]
-            )
-
-else:
-
-    st.info("暂无符合条件的学生。")
-
-
-st.caption(
-    f"当前显示：{len(filtered_students)} 名学生"
-)
-

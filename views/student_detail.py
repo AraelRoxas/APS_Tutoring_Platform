@@ -1,6 +1,3 @@
-
-import streamlit as st
-
 import streamlit as st
 
 from services.student_service import (
@@ -8,6 +5,9 @@ from services.student_service import (
     update_student,
     delete_student
 )
+
+from ui.components import render_page_header, render_metric_cards
+from ui.labels import get_student_status_label
 
 
 # ==========================================
@@ -96,16 +96,6 @@ def confirm_delete_student(student_id: str):
 # Back to Student Management
 # ==========================================
 
-if st.button(
-    "返回学生列表",
-    icon=":material/arrow_back:"
-):
-
-    st.switch_page(
-        "views/student_management.py"
-    )
-
-
 # ==========================================
 # Retrieve Selected Student
 # ==========================================
@@ -126,6 +116,9 @@ student = get_student_by_id(
 
 if student is None:
 
+    if st.button("返回学生列表", icon=":material/arrow_back:"):
+        st.switch_page("views/student_management.py")
+
     st.warning("未选择学生或学生档案不存在。")
 
     st.stop()
@@ -135,8 +128,17 @@ if student is None:
 # Page Header
 # ==========================================
 
-st.title(f"学生详情 — {student['name']}")
-st.caption("Student Profile")
+title_col, back_col = st.columns([8, 2], vertical_alignment="center")
+
+with title_col:
+    render_page_header(
+        title=f"学生详情 — {student['name']}",
+        subtitle="Student Profile"
+    )
+
+with back_col:
+    if st.button("返回学生列表", icon=":material/arrow_back:", width="stretch"):
+        st.switch_page("views/student_management.py")
 
 message = st.session_state.pop(
     "student_detail_message",
@@ -163,12 +165,6 @@ status = student.get(
     "in_progress"
 )
 
-status_labels = {
-    "analysing": "待分析",
-    "in_progress": "辅导中",
-    "completed": "已完成"
-}
-
 document_count = (
     int(bool(documents["transcript"]))
     + len(feedback_files)
@@ -177,61 +173,10 @@ document_count = (
 
 
 # ==========================================
-# Start Tutoring Button Style
-# ==========================================
-
-st.markdown(
-    """
-    <style>
-
-    .st-key-start_tutoring_container {
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        min-height: 128px;
-    }
-
-    .st-key-start_tutoring_container [data-testid="stButton"] {
-        display: flex;
-        justify-content: flex-end;
-    }
-
-    .st-key-start_tutoring_container button {
-        height: 100px;
-        width: 120px;
-        min-height: 100px;
-        border-radius: 10px;
-        font-size: 16px;
-        font-weight: 600;
-        background-color: #2563EB;
-        border-color: #2563EB;
-        color: #FFFFFF;
-    }
-
-    .st-key-start_tutoring_container button:hover {
-        background-color: #1D4ED8;
-        border-color: #1D4ED8;
-        color: #FFFFFF;
-    }
-
-    .st-key-start_tutoring_container button:active {
-        background-color: #1E40AF;
-        border-color: #1E40AF;
-        color: #FFFFFF;
-    }
-
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
-
-
-# ==========================================
 # Student Overview
 # ==========================================
 
-with st.container(border=True):
+with st.container(border=True, key="student_profile_container"):
 
     info_col, action_col = st.columns(
         [8, 2],
@@ -243,17 +188,13 @@ with st.container(border=True):
 
         student_code = student.get("student_code")
 
-        display_name = (
-            f"{student['name']} ({student_code})"
-            if student_code
-            else student["name"]
-        )
-
-        st.subheader(display_name)
+        st.subheader(student["name"])
+        if student_code:
+            st.caption(student_code)
 
         st.write(f"专业：{student['major']}")
 
-        st.write(f"辅导状态：{status_labels[status]}")
+        st.write(f"辅导状态：{get_student_status_label(status)}")
 
     # Start tutoring button
     with action_col:
@@ -299,22 +240,11 @@ with st.container(border=True):
     st.divider()
 
     # Student statistics
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-        "辅导次数",
-        len(tutoring_records)
-    )
-
-    col2.metric(
-        "反馈文件",
-        len(feedback_files)
-    )
-
-    col3.metric(
-        "关联文件",
-        document_count
-    )
+    render_metric_cards([
+        {"label": "辅导次数", "value": len(tutoring_records)},
+        {"label": "反馈文件", "value": len(feedback_files)},
+        {"label": "关联文件", "value": document_count}
+    ])
 
 
 # ==========================================
@@ -325,14 +255,6 @@ with st.expander(
     "编辑学生信息",
     expanded=False
 ):
-
-    message = st.session_state.pop(
-        "student_detail_message",
-        None
-    )
-
-    if message:
-        st.success(message)
 
     with st.form(
         f"edit_student_{student_id}"
@@ -370,7 +292,7 @@ with st.expander(
             "辅导状态",
             options=status_options,
             index=status_options.index(status),
-            format_func=lambda value: status_labels[value],
+            format_func=get_student_status_label,
             horizontal=True,
             disabled=(status == "analysing"),
             key=f"edit_student_status_{student_id}"
@@ -549,8 +471,6 @@ with report_tab:
 
 st.divider()
 
-st.subheader("Output — JSON")
-
-with st.expander("查看学生原始数据"):
+with st.expander("查看学生原始数据（JSON）"):
 
     st.json(student)

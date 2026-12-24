@@ -53,7 +53,7 @@ def merge_generated_course(
         candidate[field] = generated_data[field]
 
     # Update course status
-    candidate["data_status"] = "generated"
+    candidate["data_status"] = "completed"
 
     # Validate merged course
     validate_course(candidate)
@@ -106,8 +106,7 @@ def filter_courses(
             course["course_id"],
             course["course_name"],
             course.get("course_name_en"),
-            *course.get("aliases", []),
-            *course.get("verified_aliases", [])
+            *course.get("aliases", [])
         ]
 
         if search_text:
@@ -167,7 +166,6 @@ def update_course(
         "course_name",
         "course_name_en",
         "aliases",
-        "verified_aliases",
         "course_category",
         "course_tags",
         "major_categories",
@@ -192,20 +190,11 @@ def update_course(
         deepcopy(updates)
     )
 
-    # Require renewed review after modification
-    if (
-        updated_course != course
-        and course["data_status"] in [
-            "reviewed",
-            "completed"
-        ]
-    ):
-        updated_course["data_status"] = "generated"
-
     saved_course = save_course(
         updated_course
     )
 
+    course.clear()
     course.update(saved_course)
 
     return course
@@ -227,7 +216,6 @@ def get_course_statistics(
     }
 
     total_aliases = 0
-    verified_aliases = 0
 
     category_distribution = {}
 
@@ -244,26 +232,15 @@ def get_course_statistics(
             )
         }
 
-        verified_names = {
-            normalize_course_name(name)
-            for name in course.get(
-                "verified_aliases", []
-            )
-        }
-
         standard_name = normalize_course_name(
             course["course_name"]
         )
 
         all_aliases = (
-            candidate_names | verified_names
+            candidate_names
         ) - {standard_name, ""}
 
         total_aliases += len(all_aliases)
-
-        verified_aliases += len(
-            verified_names - {standard_name, ""}
-        )
 
         category = (
             course["course_category"].get(
@@ -278,50 +255,17 @@ def get_course_statistics(
             ) + 1
         )
 
-    generated_courses = (
-        total_courses
-        - status_counts["pending"]
-    )
-
-    reviewed_courses = (
-        status_counts["reviewed"]
-        + status_counts["completed"]
-    )
-
     return {
         "total_courses": total_courses,
-
         "total_aliases": total_aliases,
-
-        "verified_aliases": verified_aliases,
-
-        "pending_courses":
-            status_counts["pending"],
-
-        "generated_courses":
-            generated_courses,
-
-        "reviewed_courses":
-            reviewed_courses,
-
-        "completed_courses":
-            status_counts["completed"],
-
-        "generation_progress": (
-            generated_courses / total_courses
-            if total_courses else 0
-        ),
-
+        "pending_courses": status_counts["pending"],
+        "completed_courses": status_counts["completed"],
         "completion_progress": (
-            status_counts["completed"]
-            / total_courses
+            status_counts["completed"] / total_courses
             if total_courses else 0
         ),
-
         "status_counts": status_counts,
-
-        "category_distribution":
-            category_distribution
+        "category_distribution": category_distribution
     }
 
 
@@ -348,10 +292,7 @@ def get_course_table(courses: list) -> list:
 
         alias_names = {
             normalize_course_name(name)
-            for name in (
-                course.get("aliases", [])
-                + course.get("verified_aliases", [])
-            )
+            for name in course.get("aliases", [])
         }
 
         alias_names.discard(
@@ -377,14 +318,6 @@ def get_course_table(courses: list) -> list:
 
             "Aliases":
                 len(alias_names),
-
-            "Verified Aliases":
-                len({
-                    normalize_course_name(name)
-                    for name in course.get(
-                        "verified_aliases", []
-                    )
-                }),
 
             "Data Status":
                 course["data_status"]

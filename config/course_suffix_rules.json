@@ -1,0 +1,44 @@
+{
+    "schema_version": "1.0",
+    "enabled": true,
+    "matching_method": "suffix_cleaned",
+    "matching_direction": "source_only",
+    "auto_match": true,
+    "allow_alias_match": true,
+    "require_unique_candidate": true,
+    "require_theoretical_course": true,
+    "min_base_length": 2,
+    "recursive_removal": false,
+    "removable_suffixes": [
+        "与实际应用",
+        "及其应用",
+        "与应用",
+        "及应用",
+        "和应用"
+    ],
+    "preserved_suffixes": [
+        "基础",
+        "原理",
+        "技术",
+        "理论",
+        "方法",
+        "应用",
+        "导论",
+        "概论",
+        "绪论",
+        "入门"
+    ],
+    "protected_keywords": [
+        "实验",
+        "课程设计",
+        "实习",
+        "实践",
+        "高级",
+        "进阶",
+        "专题"
+    ],
+    "excluded_primary_categories": [
+        "Practical Course",
+        "Graduation Project"
+    ]
+}

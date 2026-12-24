@@ -1,6 +1,6 @@
 
 import re
-import unicodedata
+
 from services.course_normalization_service import (
     generate_matching_key
 )
@@ -14,8 +14,6 @@ SCHEMA_VERSION = "1.0"
 
 COURSE_STATUSES = [
     "pending",
-    "generated",
-    "reviewed",
     "completed"
 ]
 
@@ -42,21 +40,12 @@ COURSE_CATEGORIES = {
 
 def normalize_course_name(value) -> str:
 
-    """
-    Generate a normalized matching key.
-
-    Preserve compatibility with existing
-    course repository and service modules.
-    """
-
     if value is None:
-
         return ""
 
     return generate_matching_key(
         str(value)
     )
-
 
 # ==========================================
 # Create Standard Course
@@ -79,8 +68,6 @@ def create_course(course_name: str) -> dict:
         "course_name_en": None,
 
         "aliases": [],
-
-        "verified_aliases": [],
 
         "course_category": {
             "primary": None,
@@ -179,7 +166,6 @@ def validate_course(course: dict) -> None:
     # Validate string lists
     for field in [
         "aliases",
-        "verified_aliases",
         "course_tags",
         "knowledge_domains"
     ]:
@@ -246,8 +232,10 @@ def validate_course(course: dict) -> None:
             "Invalid legacy reference."
         )
 
-    # Validate optional major-specific categories.
-    major_categories = course.get("major_categories", {})
+    # Validate major-specific categories
+    major_categories = course.get(
+        "major_categories", {}
+    )
 
     if not isinstance(major_categories, dict):
         raise ValueError("Invalid major categories.")
