@@ -28,6 +28,12 @@ from views.tutoring.workspace_state import (
 
 SCORING_KEY_PREFIX = "aps_scoring"
 
+LANGUAGE_LABELS = {
+    "zh": "中文",
+    "en": "英语",
+    "de": "德语",
+}
+
 # ==========================================
 # 2. Widget Key
 # ==========================================
